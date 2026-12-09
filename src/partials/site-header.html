@@ -1,0 +1,49 @@
+<a class="skip-link" href="#main">Перейти к основному содержимому</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/">
+      <span class="logo__mark" aria-hidden="true">CF</span>
+      <span class="logo__text">CampusFlow</span>
+    </a>
+
+    <button
+      class="icon-button site-header__menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <span class="visually-hidden">Меню</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/" data-nav="catalog">Каталог</a></li>
+        <li>
+          <a class="site-nav__link" href="/my-events.html" data-nav="my-events">Мои события</a>
+        </li>
+        <li><a class="site-nav__link" href="/profile.html" data-nav="profile">Профиль</a></li>
+      </ul>
+    </nav>
+
+    <form class="site-search" role="search" action="/" method="get">
+      <label class="visually-hidden" for="site-search-input">Поиск мероприятий</label>
+      <input
+        class="site-search__input"
+        id="site-search-input"
+        type="search"
+        name="q"
+        placeholder="Поиск"
+        autocomplete="off"
+      />
+    </form>
+
+    <a class="avatar" href="/profile.html">
+      <span aria-hidden="true">AV</span>
+      <span class="visually-hidden">Профиль: Алексей Вернер</span>
+    </a>
+  </div>
+</header>

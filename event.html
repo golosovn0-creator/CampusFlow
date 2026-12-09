@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Семантический HTML без лишних div — занятие кафедры веб-технологий в CampusFlow."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Семантический HTML без лишних div — CampusFlow</title>
+    <script type="module" src="/src/pages/event.js"></script>
+  </head>
+  <body>
+    <!-- @partial site-header active=catalog -->
+
+    <main class="container page" id="main" tabindex="-1">
+      <!-- Переход на другую страницу — это ссылка, а не кнопка -->
+      <a class="back-link" href="/">← Назад к каталогу</a>
+
+      <!-- Сетка страницы: hero / запись / вкладки. Блок записи — aside внутри article:
+           он относится к этому мероприятию и на mobile встаёт сразу после заголовка. -->
+      <article class="event-layout" aria-labelledby="event-title">
+        <header class="event-hero">
+          <div class="event-hero__cover" aria-hidden="true">
+            <span class="event-hero__icon">&lt;/&gt;</span>
+          </div>
+          <div class="event-hero__body">
+            <p class="tag">Frontend</p>
+            <h1 class="event-hero__title" id="event-title">Семантический HTML без лишних div</h1>
+            <p class="event-hero__lead">
+              Разберём структуру страницы, landmark-области и доступные формы.
+            </p>
+            <dl class="event-hero__meta">
+              <div class="event-hero__meta-item">
+                <dt class="visually-hidden">Дата и время</dt>
+                <dd><time datetime="2026-09-18T16:00">18 сентября · 16:00</time></dd>
+              </div>
+              <div class="event-hero__meta-item">
+                <dt class="visually-hidden">Место и длительность</dt>
+                <dd>Аудитория 304 · <time datetime="PT90M">90 минут</time></dd>
+              </div>
+            </dl>
+          </div>
+        </header>
+
+        <aside class="booking-card card" aria-labelledby="booking-title" data-booking>
+          <h2 class="booking-card__title" id="booking-title">Запись на мероприятие</h2>
+
+          <div class="seats-meter">
+            <p class="seats seats-meter__label" id="seats-label" data-seats-label>
+              Осталось 18 из 40 мест
+            </p>
+            <!-- Шкала показывает занятые места (22 из 40) — допущение, см. docs/decomposition.md -->
+            <meter
+              class="seats-meter__bar"
+              min="0"
+              max="40"
+              value="22"
+              aria-labelledby="seats-label"
+              data-seats-meter
+            ></meter>
+          </div>
+
+          <div class="booking-card__actions" data-booking-actions>
+            <a
+              class="button button--primary button--block"
+              href="/register.html?event=semantic-html"
+            >
+              Записаться
+            </a>
+            <button
+              class="button button--secondary button--block favorite-toggle favorite-toggle--labeled"
+              type="button"
+              aria-pressed="false"
+              data-favorite-toggle
+              data-event-id="semantic-html"
+            >
+              <svg
+                class="favorite-toggle__icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.5 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.5 0 5.5 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"
+                />
+              </svg>
+              В избранное
+            </button>
+          </div>
+
+          <dl class="booking-card__organizer">
+            <dt class="field__label">Организатор</dt>
+            <dd>Кафедра веб-технологий</dd>
+          </dl>
+        </aside>
+
+        <div class="tabs" data-tabs>
+          <div class="tabs__list" role="tablist" aria-label="Разделы мероприятия">
+            <button
+              class="tabs__tab"
+              id="tab-description"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-description"
+            >
+              Описание
+            </button>
+            <button
+              class="tabs__tab"
+              id="tab-program"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-program"
+              tabindex="-1"
+            >
+              Программа
+            </button>
+            <button
+              class="tabs__tab"
+              id="tab-speakers"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-speakers"
+              tabindex="-1"
+            >
+              Спикеры
+            </button>
+          </div>
+
+          <section
+            class="tabs__panel card"
+            id="panel-description"
+            role="tabpanel"
+            aria-labelledby="tab-description"
+            tabindex="0"
+          >
+            <h2 class="card__title">О мероприятии</h2>
+            <p class="text-muted">
+              На занятии участники научатся выбирать семантические элементы страницы, определять
+              границы компонентов и проверять структуру документа до стилизации.
+            </p>
+            <h3 class="subheading">Что будет на встрече</h3>
+            <ul class="bullet-list">
+              <li>landmark-элементы: header, nav, main, aside, footer;</li>
+              <li>article и section: когда использовать;</li>
+              <li>формы, label, состояния ошибок;</li>
+              <li>небольшой разбор реального макета.</li>
+            </ul>
+          </section>
+
+          <section
+            class="tabs__panel card"
+            id="panel-program"
+            role="tabpanel"
+            aria-labelledby="tab-program"
+            tabindex="0"
+            hidden
+          >
+            <h2 class="card__title">Программа</h2>
+            <!-- Содержимое вкладки не было в макете: структура — рабочее допущение -->
+            <ol class="timeline">
+              <li class="timeline__item">
+                <time class="timeline__time" datetime="16:00">16:00</time> Зачем семантика:
+                доступность, SEO, поддержка
+              </li>
+              <li class="timeline__item">
+                <time class="timeline__time" datetime="16:30">16:30</time> Landmark-области и
+                заголовки
+              </li>
+              <li class="timeline__item">
+                <time class="timeline__time" datetime="17:00">17:00</time> Практика: разбор макета
+              </li>
+            </ol>
+          </section>
+
+          <section
+            class="tabs__panel card"
+            id="panel-speakers"
+            role="tabpanel"
+            aria-labelledby="tab-speakers"
+            tabindex="0"
+            hidden
+          >
+            <h2 class="card__title">Спикеры</h2>
+            <ul class="speaker-list">
+              <li class="speaker">
+                <span class="speaker__avatar" aria-hidden="true">ИП</span>
+                <p class="speaker__name">Ирина Петрова</p>
+                <p class="speaker__role text-muted">Старший преподаватель, frontend-разработчик</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <!-- @partial site-footer -->
+  </body>
+</html>

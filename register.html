@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Регистрация на учебное мероприятие CampusFlow." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Регистрация на мероприятие — CampusFlow</title>
+    <script type="module" src="/src/pages/register.js"></script>
+  </head>
+  <body>
+    <!-- В макете на этом экране активен пункт «Профиль»; выбран «Каталог» — см. вопросы к заказчику -->
+    <!-- @partial site-header active=catalog -->
+
+    <main class="container page" id="main" tabindex="-1">
+      <header class="page-header">
+        <h1 class="page-header__title page-header__title--md">Регистрация на мероприятие</h1>
+        <p class="page-header__lead">Заполните данные. Поля со звёздочкой обязательны.</p>
+      </header>
+
+      <div class="register-layout">
+        <section class="card register-card" aria-labelledby="contacts-title">
+          <!-- novalidate: используем собственные сообщения об ошибках, связанные с полями -->
+          <form class="form" id="registration-form" novalidate data-registration-form>
+            <h2 class="card__title" id="contacts-title">Контактные данные</h2>
+
+            <div class="form__alert alert alert--error" role="alert" data-form-error hidden></div>
+
+            <div class="field">
+              <label class="field__label" for="reg-name">
+                Имя и фамилия <span aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="reg-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="reg-name-error"
+              />
+              <p class="field__error" id="reg-name-error" data-error-for="name"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="reg-email">
+                E-mail <span aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="reg-email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                required
+                aria-describedby="reg-email-error"
+              />
+              <p class="field__error" id="reg-email-error" data-error-for="email"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="reg-group">Группа / команда</label>
+              <input
+                class="input"
+                id="reg-group"
+                name="group"
+                type="text"
+                autocomplete="organization-title"
+              />
+            </div>
+
+            <fieldset class="field" aria-describedby="reg-format-error">
+              <legend class="field__label">Формат участия <span aria-hidden="true">*</span></legend>
+              <div class="field__inline">
+                <label class="radio">
+                  <input class="radio__input" type="radio" name="format" value="offline" required />
+                  <span class="radio__label radio__label--strong">Очно</span>
+                </label>
+                <label class="radio">
+                  <input class="radio__input" type="radio" name="format" value="online" />
+                  <span class="radio__label radio__label--strong">Онлайн</span>
+                </label>
+              </div>
+              <p class="field__error" id="reg-format-error" data-error-for="format"></p>
+            </fieldset>
+
+            <div class="field">
+              <label class="field__label" for="reg-comment">Комментарий</label>
+              <textarea
+                class="input textarea"
+                id="reg-comment"
+                name="comment"
+                rows="3"
+                maxlength="500"
+                placeholder="Например, вопрос организатору..."
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label class="checkbox">
+                <input
+                  class="checkbox__input"
+                  type="checkbox"
+                  name="consent"
+                  required
+                  aria-describedby="reg-consent-error"
+                />
+                <span class="checkbox__label">
+                  Я согласен с правилами участия
+                  <span aria-hidden="true">*</span>
+                </span>
+              </label>
+              <p class="field__error" id="reg-consent-error" data-error-for="consent"></p>
+            </div>
+
+            <div class="form__actions">
+              <button class="button button--primary" type="submit" data-submit>
+                Отправить заявку
+              </button>
+              <a class="button button--secondary" href="/event.html">Отмена</a>
+            </div>
+          </form>
+
+          <!-- Состояние «Успех»: показывается вместо формы после ответа сервера -->
+          <div class="alert alert--success success-panel" role="status" data-success hidden>
+            <h2 class="alert__title" tabindex="-1" data-success-title>✓ Заявка принята</h2>
+            <p class="alert__text">Подтверждение отправлено на почту.</p>
+            <a class="link-arrow" href="/my-events.html">Перейти в «Мои события» →</a>
+          </div>
+        </section>
+
+        <!-- В макете правая колонка — спецификация состояний для разработчика, а не UI.
+             Вместо неё показываем, на какое мероприятие идёт запись (допущение). -->
+        <aside class="card event-summary" aria-labelledby="summary-title">
+          <h2 class="event-summary__title" id="summary-title">Вы записываетесь на</h2>
+          <p class="tag">Frontend</p>
+          <p class="event-summary__name">
+            <a href="/event.html">Семантический HTML без лишних div</a>
+          </p>
+          <p class="text-muted">
+            <time datetime="2026-09-18T16:00">18 сентября · 16:00</time><br />
+            Аудитория 304 · 90 минут
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <!-- @partial site-footer -->
+  </body>
+</html>

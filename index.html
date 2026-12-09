@@ -1,13 +1,213 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>campusflow</title>
+    <meta
+      name="description"
+      content="Каталог учебных мероприятий CampusFlow: лекции, мастер-классы и встречи по интересам."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Учебные мероприятия — CampusFlow</title>
+    <script type="module" src="/src/pages/catalog.js"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <!-- @partial site-header active=catalog -->
+
+    <main class="container page" id="main" tabindex="-1">
+      <header class="page-header">
+        <h1 class="page-header__title">Учебные мероприятия</h1>
+        <p class="page-header__lead">Найдите лекцию, мастер-класс или встречу по интересам.</p>
+      </header>
+
+      <!-- Поиск, сортировка, тематические фильтры — одна форма: «Сбросить» очищает всё сразу -->
+      <form
+        class="catalog-controls"
+        id="catalog-controls"
+        role="search"
+        aria-label="Поиск по каталогу"
+      >
+        <div class="catalog-controls__toolbar">
+          <div class="field catalog-controls__search">
+            <label class="visually-hidden" for="catalog-query">Поиск по названию или теме</label>
+            <input
+              class="input input--search"
+              id="catalog-query"
+              type="search"
+              name="q"
+              placeholder="Поиск по названию или теме..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field catalog-controls__sort">
+            <label class="visually-hidden" for="catalog-sort">Сортировка</label>
+            <select class="select" id="catalog-sort" name="sort">
+              <option value="newest">Сначала новые</option>
+              <option value="date">По дате проведения</option>
+              <option value="seats">Больше свободных мест</option>
+            </select>
+          </div>
+
+          <button class="button button--secondary" type="reset">Сбросить</button>
+        </div>
+
+        <fieldset class="chip-group">
+          <legend class="chip-group__legend">Фильтры</legend>
+          <div class="chip-group__list">
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="all" checked />
+              <span class="chip__label">Все</span>
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="frontend" />
+              <span class="chip__label">Frontend</span>
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="backend" />
+              <span class="chip__label">Backend</span>
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="ux-ui" />
+              <span class="chip__label">UX/UI</span>
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="career" />
+              <span class="chip__label">Карьера</span>
+            </label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="catalog-summary">
+        <!-- На mobile/tablet раскрывает панель фильтров (на desktop скрыта) -->
+        <button
+          class="button button--secondary catalog-summary__filters-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="filter-panel"
+          data-filter-toggle
+        >
+          Ещё фильтры <span class="counter" data-filter-count hidden></span>
+        </button>
+        <p class="catalog-summary__count" aria-live="polite" data-results-count>24 события</p>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filter-panel" id="filter-panel" aria-labelledby="filter-panel-title">
+          <form class="filter-panel__form" id="filter-panel-form">
+            <h2 class="filter-panel__title" id="filter-panel-title">Мои фильтры</h2>
+
+            <div class="field">
+              <label class="field__label" for="filter-date">Дата</label>
+              <select class="select select--muted" id="filter-date" name="date">
+                <option value="any" selected>Любая дата</option>
+                <option value="week">На этой неделе</option>
+                <option value="month">В этом месяце</option>
+              </select>
+            </div>
+
+            <fieldset class="field">
+              <legend class="field__label">Формат</legend>
+              <label class="checkbox">
+                <input class="checkbox__input" type="checkbox" name="format" value="offline" />
+                <span class="checkbox__label">Очно</span>
+              </label>
+              <label class="checkbox">
+                <input class="checkbox__input" type="checkbox" name="format" value="online" />
+                <span class="checkbox__label">Онлайн</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend class="field__label">Уровень</legend>
+              <label class="radio">
+                <input class="radio__input" type="radio" name="level" value="all" checked />
+                <span class="radio__label">Для всех</span>
+              </label>
+              <label class="radio">
+                <input class="radio__input" type="radio" name="level" value="beginner" />
+                <span class="radio__label">Начальный</span>
+              </label>
+              <label class="radio">
+                <input class="radio__input" type="radio" name="level" value="advanced" />
+                <span class="radio__label">Продвинутый</span>
+              </label>
+            </fieldset>
+
+            <button class="button button--primary button--block" type="submit">Применить</button>
+          </form>
+        </aside>
+
+        <section class="catalog-results" aria-labelledby="results-title" data-results>
+          <h2 class="visually-hidden" id="results-title">Результаты поиска</h2>
+
+          <!-- Карточки рендерятся из src/data/events.js по шаблону ниже -->
+          <ul class="event-grid" data-event-list></ul>
+
+          <div class="empty-state" data-empty-state hidden>
+            <h3 class="empty-state__title">Ничего не найдено</h3>
+            <p class="empty-state__text">
+              Попробуйте изменить запрос или сбросить фильтры — мероприятия появляются каждую
+              неделю.
+            </p>
+            <button class="button button--secondary" type="button" data-reset-all>
+              Сбросить фильтры
+            </button>
+          </div>
+
+          <nav class="pagination" aria-label="Страницы каталога" data-pagination></nav>
+        </section>
+      </div>
+    </main>
+
+    <!-- @partial site-footer -->
+
+    <template id="event-card-template">
+      <li class="event-grid__item">
+        <article class="event-card">
+          <div class="event-card__cover" aria-hidden="true">
+            <span class="event-card__icon"></span>
+          </div>
+          <p class="tag event-card__tag" data-slot="category"></p>
+          <h3 class="event-card__title">
+            <a class="event-card__link" data-slot="link"></a>
+          </h3>
+          <p class="event-card__meta">
+            <time data-slot="date"></time> · <span data-slot="place"></span>
+          </p>
+          <p class="seats event-card__seats" data-slot="seats"></p>
+          <button
+            class="favorite-toggle event-card__favorite"
+            type="button"
+            aria-pressed="false"
+            data-favorite-toggle
+          >
+            <svg
+              class="favorite-toggle__icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.5 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.5 0 5.5 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"
+              />
+            </svg>
+            <span class="visually-hidden" data-slot="favorite-label"></span>
+          </button>
+        </article>
+      </li>
+    </template>
+
+    <template id="event-card-skeleton-template">
+      <li class="event-grid__item" aria-hidden="true">
+        <div class="event-card event-card--skeleton">
+          <div class="event-card__cover skeleton"></div>
+          <div class="skeleton skeleton--text skeleton--short"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
+        </div>
+      </li>
+    </template>
   </body>
 </html>
