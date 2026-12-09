@@ -1,0 +1,4 @@
+# Все текстовые файлы хранятся и извлекаются с LF — совпадает с Prettier (endOfLine: lf)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
