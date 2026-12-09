@@ -1,0 +1,155 @@
+/* EventHero, BookingCard и содержимое вкладок страницы мероприятия */
+.event-hero {
+  display: grid;
+  grid-template-columns: 10.625rem minmax(0, 1fr); /* 170 */
+  gap: var(--space-7);
+  padding: var(--space-7);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+}
+
+.event-hero__cover {
+  display: grid;
+  place-items: center;
+  min-height: 10.25rem;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-xl);
+}
+
+.event-hero__icon {
+  display: grid;
+  place-items: center;
+  width: 5.125rem;
+  height: 5.125rem;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+}
+
+.event-hero__body {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.event-hero__title {
+  font-size: var(--font-size-2xl);
+  overflow-wrap: anywhere;
+}
+
+.event-hero__lead {
+  color: var(--color-text-muted);
+}
+
+.event-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-10);
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* BookingCard */
+.booking-card {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.booking-card__title {
+  font-size: 1.3125rem;
+}
+
+.booking-card__actions {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.booking-card__status {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.booking-card__organizer {
+  display: grid;
+  gap: var(--space-2);
+  padding-block-start: var(--space-6);
+  font-weight: var(--font-weight-semibold);
+  border-block-start: 1px solid var(--color-border);
+}
+
+/* Контент вкладок */
+.bullet-list {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-inline-start: var(--space-6);
+  font-size: var(--font-size-md);
+}
+
+.bullet-list li::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  content: '';
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.timeline {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.timeline__time {
+  display: inline-block;
+  min-width: 3.5rem;
+  margin-inline-end: var(--space-3);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
+.speaker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-4);
+  align-items: center;
+}
+
+.speaker__avatar {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: 50%;
+}
+
+.speaker__name {
+  font-weight: var(--font-weight-bold);
+}
+
+@media (width <= 600px) {
+  .event-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .event-hero__cover {
+    min-height: 7rem;
+  }
+}

@@ -1,0 +1,74 @@
+/* Tag — категория мероприятия; Counter — число на кнопке; Seats — свободные места */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.25rem;
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+.counter {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-on-accent);
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+.seats {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-seats-text);
+}
+
+.seats--low {
+  color: var(--color-warning-text); /* мало мест: предупреждение (нет в макете) */
+}
+
+.seats--full {
+  color: var(--color-text-muted);
+}
+
+.seats-meter {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.seats-meter__label {
+  font-size: var(--font-size-md);
+}
+
+.seats-meter__bar {
+  width: 100%;
+  height: 0.625rem;
+  background: var(--color-surface-muted);
+  border: 0;
+  border-radius: var(--radius-pill);
+  appearance: none;
+}
+
+.seats-meter__bar::-webkit-meter-bar {
+  height: 0.625rem;
+  background: var(--color-surface-muted);
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.seats-meter__bar::-webkit-meter-optimum-value {
+  background: var(--color-seats);
+  border-radius: var(--radius-pill);
+}
+
+.seats-meter__bar::-moz-meter-bar {
+  background: var(--color-seats);
+  border-radius: var(--radius-pill);
+}

@@ -1,0 +1,145 @@
+/* Каркас страниц и сетки экранов */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--container-padding));
+  padding-inline: var(--container-padding);
+  margin-inline: auto;
+}
+
+.page {
+  flex: 1;
+  padding-block: var(--space-8) var(--space-10);
+}
+
+.page-header {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-8);
+}
+
+.page-header__title {
+  font-size: var(--font-size-3xl);
+}
+
+.page-header__title--md {
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2rem);
+}
+
+.page-header__lead {
+  color: var(--color-text-muted);
+}
+
+.card {
+  padding: var(--space-7);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+}
+
+.card__title {
+  margin-block-end: var(--space-4);
+  font-size: var(--font-size-xl);
+}
+
+.subheading {
+  margin-block: var(--space-8) var(--space-4);
+  font-size: 1.125rem;
+}
+
+.stub {
+  max-width: 40rem;
+}
+
+/* ---------- Каталог ---------- */
+.catalog-layout {
+  display: grid;
+  grid-template-areas: 'results sidebar';
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.catalog-results {
+  grid-area: results;
+  scroll-margin-top: var(--space-4);
+}
+
+.catalog-layout > .filter-panel {
+  grid-area: sidebar;
+}
+
+/* ---------- Мероприятие ---------- */
+.event-layout {
+  display: grid;
+  grid-template:
+    'hero booking' auto
+    'content booking' 1fr
+    / minmax(0, 1fr) var(--booking-width);
+  gap: var(--space-8) var(--space-6);
+  align-items: start;
+  margin-block-start: var(--space-6);
+}
+
+.event-layout > .event-hero {
+  grid-area: hero;
+}
+
+.event-layout > .booking-card {
+  grid-area: booking;
+}
+
+.event-layout > .tabs {
+  grid-area: content;
+}
+
+/* ---------- Регистрация ---------- */
+.register-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 54.375rem) minmax(0, 26.625rem); /* 870 / 426 */
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ---------- Адаптивность ---------- */
+
+/* ~1024: сайдбары остаются, но сжимаются; на странице мероприятия запись уходит под заголовок */
+@media (width <= 1100px) {
+  .event-layout {
+    grid-template:
+      'hero'
+      'booking'
+      'content'
+      / minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .register-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .register-layout .event-summary {
+    order: -1;
+  }
+}
+
+/* ~768: фильтры превращаются в раскрываемую панель над результатами */
+@media (width <= 900px) {
+  .catalog-layout {
+    grid-template-areas:
+      'sidebar'
+      'results';
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+/* ~375 */
+@media (width <= 480px) {
+  .page {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+}

@@ -1,0 +1,117 @@
+/*
+ * Button — действия (<button>) и ссылки-«кнопки» (<a class="button">).
+ * Модификаторы: --primary, --secondary, --block.
+ * Состояния: :hover, :focus-visible, :active, :disabled, [aria-busy='true'].
+ */
+.button {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.button--primary {
+  color: var(--color-text-on-accent);
+  background: var(--color-accent);
+}
+
+.button--secondary {
+  min-height: 3rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.button--block {
+  width: 100%;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.button--primary:disabled {
+  background: var(--color-accent-disabled);
+}
+
+.button--secondary:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+}
+
+/* hover/active не применяются к недоступной кнопке */
+.button--primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.button--secondary:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Loading: спиннер перед текстом */
+.button[aria-busy='true']::before {
+  width: 1em;
+  height: 1em;
+  content: '';
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.icon-button {
+  place-items: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.back-link,
+.link-arrow {
+  display: inline-block;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.back-link:hover,
+.link-arrow:hover {
+  text-decoration: underline;
+}

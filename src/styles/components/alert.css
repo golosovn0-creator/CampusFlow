@@ -1,0 +1,35 @@
+/* Alert — сообщения формы: --error (ошибка сервера) и --success (заявка принята) */
+.alert {
+  padding: var(--space-5);
+  font-size: var(--font-size-sm);
+  border-radius: 0.875rem;
+}
+
+.alert--error {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border: 1px solid currentcolor;
+}
+
+.alert--success {
+  color: var(--color-text-secondary);
+  background: var(--color-success-soft);
+}
+
+.alert--success strong,
+.alert__title {
+  color: var(--color-success);
+}
+
+.alert__title {
+  font-size: 1.0625rem;
+}
+
+.alert__title:focus {
+  outline: none;
+}
+
+.alert__text {
+  margin-block: var(--space-3) var(--space-5);
+}

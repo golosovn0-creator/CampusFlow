@@ -1,0 +1,19 @@
+/*
+ * Порядок подключения: токены → база → раскладка → компоненты.
+ * Каждый компонент в своём файле — его легко найти и удалить вместе с разметкой.
+ */
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./layout.css');
+@import url('./components/site-header.css');
+@import url('./components/site-footer.css');
+@import url('./components/button.css');
+@import url('./components/form-controls.css');
+@import url('./components/badges.css');
+@import url('./components/event-card.css');
+@import url('./components/catalog.css');
+@import url('./components/pagination.css');
+@import url('./components/tabs.css');
+@import url('./components/event-page.css');
+@import url('./components/alert.css');
+@import url('./components/register.css');

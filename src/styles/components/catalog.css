@@ -1,0 +1,124 @@
+/* CatalogControls (поиск, сортировка, чипы), сводка результатов, FilterPanel, EmptyState */
+.catalog-controls {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-end: var(--space-6);
+}
+
+.catalog-controls__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+}
+
+.catalog-controls__search {
+  flex: 1 1 18rem;
+  max-width: 40.625rem; /* 650 */
+}
+
+.catalog-controls__sort {
+  flex: 0 1 11.25rem;
+}
+
+.catalog-summary {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: flex-end;
+  margin-block-end: var(--space-6);
+}
+
+.catalog-summary__count {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.catalog-summary__filters-toggle {
+  display: none;
+  min-height: var(--control-height-sm);
+  margin-inline-end: auto;
+}
+
+/* FilterPanel */
+.filter-panel {
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.filter-panel__form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.filter-panel__title {
+  font-size: 1.125rem;
+}
+
+/* EmptyState */
+.empty-state {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+}
+
+.empty-state__title {
+  font-size: var(--font-size-xl);
+}
+
+.empty-state__text {
+  max-width: 28rem;
+  margin-block-end: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+/* Tablet/mobile: панель фильтров свёрнута и раскрывается кнопкой */
+@media (width <= 900px) {
+  .catalog-summary__filters-toggle {
+    display: inline-flex;
+  }
+
+  .filter-panel {
+    display: none;
+  }
+
+  .filter-panel--open {
+    display: block;
+  }
+
+  .filter-panel__form {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    align-items: start;
+  }
+
+  .filter-panel__title,
+  .filter-panel__form > .button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width <= 480px) {
+  .catalog-controls__search,
+  .catalog-controls__sort {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .catalog-controls__toolbar > .button {
+    flex: 1;
+  }
+
+  .chip-group__legend {
+    float: none;
+    width: 100%;
+    margin-block-end: var(--space-2);
+  }
+}

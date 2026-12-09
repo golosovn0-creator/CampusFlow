@@ -1,0 +1,45 @@
+/* RegistrationForm и сводка мероприятия на экране регистрации */
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.form .card__title {
+  margin-block-end: var(--space-1);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-start: var(--space-2);
+}
+
+.form__actions .button--primary {
+  min-width: 13.125rem; /* 210 — ширина не прыгает при смене текста на «Отправка…» */
+}
+
+.event-summary {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.event-summary__title {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.event-summary__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.event-summary__name a {
+  color: var(--color-text);
+}
+
+@media (width <= 480px) {
+  .form__actions .button {
+    flex: 1 1 100%;
+  }
+}
