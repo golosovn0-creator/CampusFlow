@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Каталог учебных проектов — практическая работа № 4</title>
+    <meta
+      name="description"
+      content="Каталог учебных проектов: адаптивная сетка на CSS Grid, Flexbox и Container Queries."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="js/dev-tools.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержимому</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#main" aria-label="study/projects — на главную"
+          ><span class="brand-icon" aria-hidden="true">◈</span
+          ><span>study<span class="brand-light">/projects</span></span></a
+        >
+        <nav class="site-nav" aria-label="Главное меню">
+          <ul class="site-nav__list">
+            <li><a href="#projects" class="nav-active" aria-current="page">Каталог</a></li>
+            <li class="site-nav__secondary"><a href="#project-info">О проекте</a></li>
+            <li class="site-nav__secondary"><a href="#footer">Контакты</a></li>
+          </ul>
+        </nav>
+        <p class="header-note">Практическая работа № 4</p>
+      </div>
+    </header>
+
+    <main id="main" class="container" tabindex="-1">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Веб-разработка и дизайн · Модуль 4</p>
+          <h1 id="page-title">
+            Каталог учебных<br class="desktop-break" />
+            проектов
+          </h1>
+          <p class="hero-lead">
+            Изучайте реальные примеры интерфейсов. Сравнивайте технологии, сложность и состав задач.
+          </p>
+        </div>
+        <p class="hero-stat">
+          <strong>08</strong>
+          <span
+            >проектов для практики<br />
+            и самостоятельной работы</span
+          >
+        </p>
+      </section>
+
+      <div class="content-layout">
+        <aside class="filters" aria-labelledby="filters-title">
+          <form class="filters-form" action="#projects">
+            <div class="sidebar-title">
+              <h2 id="filters-title">Фильтры</h2>
+              <span aria-hidden="true">↗</span>
+            </div>
+            <fieldset>
+              <legend>Тип проекта</legend>
+              <label
+                ><input type="checkbox" name="type" value="all" checked /> Все проекты
+                <em>8</em></label
+              >
+              <label
+                ><input type="checkbox" name="type" value="web" /> Веб-приложение <em>3</em></label
+              >
+              <label><input type="checkbox" name="type" value="ui" /> Интерфейс <em>3</em></label>
+              <label
+                ><input type="checkbox" name="type" value="analytics" /> Аналитика <em>2</em></label
+              >
+            </fieldset>
+            <fieldset>
+              <legend>Сложность</legend>
+              <label><input type="checkbox" name="level" value="basic" /> Базовый</label>
+              <label><input type="checkbox" name="level" value="middle" /> Средний</label>
+              <label><input type="checkbox" name="level" value="hard" /> Сложный</label>
+            </fieldset>
+            <button type="reset" class="reset">Сбросить фильтры</button>
+          </form>
+          <div class="aside-tip">
+            <span class="aside-tip__icon" aria-hidden="true">ⓘ</span>
+            <p>Карточки должны одинаково выглядеть даже при разной длине описания.</p>
+          </div>
+        </aside>
+
+        <section id="projects" class="projects" aria-labelledby="catalog-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Раздел 01 / Каталог</p>
+              <h2 id="catalog-title">Проекты <span class="count">(8)</span></h2>
+            </div>
+            <div class="sort">
+              <label for="sort">Сортировка</label>
+              <select id="sort" name="sort">
+                <option>По названию</option>
+                <option>По сложности</option>
+                <option>По дате</option>
+              </select>
+            </div>
+          </div>
+          <ul class="cards-grid" role="list">
+            <li>
+              <article class="project-card" aria-labelledby="project-1">
+                <img
+                  class="project-cover"
+                  src="assets/help.svg"
+                  alt="Иллюстрация проекта Help Desk"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"
+                      ><span class="visually-hidden">Тип: </span>Веб-приложение</span
+                    >
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Средний</span
+                    >
+                  </div>
+                  <h3 id="project-1">Help Desk</h3>
+                  <p class="project-description">Сервис обработки заявок</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>Java · Spring Boot
+                  </p>
+                  <div class="card-bottom">
+                    <span>8 задач</span>
+                    <time datetime="2026-10-12">12 окт 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-1"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card" aria-labelledby="project-2">
+                <img
+                  class="project-cover"
+                  src="assets/tasks.svg"
+                  alt="Иллюстрация проекта TaskFlow"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"><span class="visually-hidden">Тип: </span>Интерфейс</span>
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Базовый</span
+                    >
+                  </div>
+                  <h3 id="project-2">TaskFlow</h3>
+                  <p class="project-description">Доска задач команды</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>React · TypeScript
+                  </p>
+                  <div class="card-bottom">
+                    <span>6 задач</span>
+                    <time datetime="2026-10-16">16 окт 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-2"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card" aria-labelledby="project-3">
+                <img
+                  class="project-cover"
+                  src="assets/eco.svg"
+                  alt="Иллюстрация проекта EcoMonitor"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"><span class="visually-hidden">Тип: </span>Аналитика</span>
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Сложный</span
+                    >
+                  </div>
+                  <h3 id="project-3">EcoMonitor</h3>
+                  <p class="project-description">Мониторинг городской среды</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>Python · FastAPI
+                  </p>
+                  <div class="card-bottom">
+                    <span>10 задач</span>
+                    <time datetime="2026-10-18">18 окт 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-3"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card" aria-labelledby="project-4">
+                <img
+                  class="project-cover"
+                  src="assets/books.svg"
+                  alt="Иллюстрация проекта BookSpace"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"
+                      ><span class="visually-hidden">Тип: </span>Веб-приложение</span
+                    >
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Базовый</span
+                    >
+                  </div>
+                  <h3 id="project-4">BookSpace</h3>
+                  <p class="project-description">Каталог электронной библиотеки</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>HTML · CSS · JS
+                  </p>
+                  <div class="card-bottom">
+                    <span>5 задач</span>
+                    <time datetime="2026-10-21">21 окт 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-4"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card" aria-labelledby="project-5">
+                <img
+                  class="project-cover"
+                  src="assets/finance.svg"
+                  alt="Иллюстрация проекта FinTrack"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"><span class="visually-hidden">Тип: </span>Аналитика</span>
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Средний</span
+                    >
+                  </div>
+                  <h3 id="project-5">FinTrack</h3>
+                  <p class="project-description">Личный учёт расходов</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>Vue · PostgreSQL
+                  </p>
+                  <div class="card-bottom">
+                    <span>7 задач</span>
+                    <time datetime="2026-10-24">24 окт 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-5"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card" aria-labelledby="project-6">
+                <img
+                  class="project-cover"
+                  src="assets/events.svg"
+                  alt="Иллюстрация проекта EventHub"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"><span class="visually-hidden">Тип: </span>Интерфейс</span>
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Сложный</span
+                    >
+                  </div>
+                  <h3 id="project-6">EventHub</h3>
+                  <p class="project-description">Платформа мероприятий</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>Next.js · Prisma
+                  </p>
+                  <div class="card-bottom">
+                    <span>9 задач</span>
+                    <time datetime="2026-10-27">27 окт 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-6"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card" aria-labelledby="project-7">
+                <img
+                  class="project-cover"
+                  src="assets/notes.svg"
+                  alt="Иллюстрация проекта StudyNotes"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"
+                      ><span class="visually-hidden">Тип: </span>Веб-приложение</span
+                    >
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Средний</span
+                    >
+                  </div>
+                  <h3 id="project-7">StudyNotes</h3>
+                  <p class="project-description">Совместные конспекты</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>Java · Thymeleaf
+                  </p>
+                  <div class="card-bottom">
+                    <span>8 задач</span>
+                    <time datetime="2026-10-30">30 окт 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-7"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card" aria-labelledby="project-8">
+                <img
+                  class="project-cover"
+                  src="assets/routes.svg"
+                  alt="Иллюстрация проекта CityRoutes"
+                  width="640"
+                  height="360"
+                />
+                <div class="project-body">
+                  <div class="card-top">
+                    <span class="badge"><span class="visually-hidden">Тип: </span>Интерфейс</span>
+                    <span class="level"
+                      ><span class="visually-hidden">Сложность: </span>Сложный</span
+                    >
+                  </div>
+                  <h3 id="project-8">CityRoutes</h3>
+                  <p class="project-description">Планировщик городских маршрутов</p>
+                  <p class="tech">
+                    <span class="visually-hidden">Технологии: </span>JS · OpenStreetMap
+                  </p>
+                  <div class="card-bottom">
+                    <span>11 задач</span>
+                    <time datetime="2026-11-02">2 ноя 2026</time>
+                  </div>
+                  <a class="card-link" href="#project-info" aria-describedby="project-8"
+                    >Подробнее <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </article>
+            </li>
+          </ul>
+          <div class="pagination">
+            <p>Показано 8 из 8 проектов</p>
+            <button type="button">Все проекты <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </div>
+
+      <section class="feature" id="project-info" aria-labelledby="feature-title">
+        <div class="feature__inner">
+          <div class="feature-copy">
+            <p class="eyebrow">Раздел 02 / Специальный блок</p>
+            <h2 id="feature-title">
+              От макета<br />
+              к адаптивной системе
+            </h2>
+            <p>
+              Один интерфейс должен уверенно работать на телефоне, планшете и большом мониторе.
+              Важна не только ширина карточки — меняются расположение, порядок и композиция блоков.
+            </p>
+            <div class="feature-actions">
+              <a href="#projects" class="primary">К каталогу <span aria-hidden="true">↗</span></a>
+              <a href="#footer" class="secondary"
+                >Критерии проверки <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+          <figure class="feature-panel">
+            <div class="mini-title" aria-hidden="true">
+              <span>Проверка адаптивности</span><span>01—06</span>
+            </div>
+            <ol class="viewport-bars" aria-label="Контрольные ширины экрана, px">
+              <li style="--w: 18%">320</li>
+              <li style="--w: 26%">375</li>
+              <li style="--w: 48%">768</li>
+              <li style="--w: 64%">1024</li>
+              <li style="--w: 88%">1440</li>
+              <li style="--w: 100%">1920</li>
+            </ol>
+            <figcaption>Шесть контрольных ширин экрана</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+      <div class="container footer-inner">
+        <strong>study/projects</strong>
+        <span>Grid · Flexbox · Container Queries</span>
+        <span class="footer-note">Учебный макет · 2026</span>
+      </div>
+    </footer>
+  </body>
+</html>
