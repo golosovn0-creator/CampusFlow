@@ -66,22 +66,72 @@ h2 { font-size: var(--font-size-xl); line-height: var(--line-height-tight); lett
 .footer { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; padding-top: var(--space-6); border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--font-size-xs); }
 
 /* ОСНОВНАЯ РАБОТА: завершите стили ниже. */
-/* A. Кнопки. Пример базового правила дан, добавить состояния и варианты. */
+/* A. Кнопки. Общая база + варианты; все значения — через компонентные токены. */
 .button {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: var(--button-height); padding: 0 var(--button-padding-inline);
-  border: 1px solid transparent; border-radius: var(--radius-sm);
-  font-weight: var(--font-weight-medium); text-align: center;
+  border: 1px solid transparent; border-radius: var(--button-radius);
+  font-weight: var(--button-font-weight); line-height: var(--line-height-tight); text-align: center;
+  text-decoration: none; max-width: 100%; overflow-wrap: anywhere;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
+.button:disabled { cursor: not-allowed; }
+
 .button--primary { color: var(--button-text-primary); background: var(--button-bg-primary); }
-/* TODO: primary:hover, primary:active, secondary, ghost, :disabled */
+.button--primary:hover:not(:disabled) { background: var(--button-bg-primary-hover); }
+.button--primary:active:not(:disabled) { background: var(--button-bg-primary-active); }
+.button--primary:disabled { color: var(--button-text-disabled); background: var(--button-bg-disabled); }
+
+.button--secondary { color: var(--button-text-secondary); background: var(--button-bg-secondary); border-color: var(--button-border-secondary); }
+.button--secondary:hover:not(:disabled) { background: var(--button-bg-secondary-hover); }
+.button--secondary:active:not(:disabled) { background: var(--button-bg-secondary-active); }
+.button--secondary:disabled { color: var(--color-text-muted); border-color: var(--color-border); }
+
+.button--ghost { color: var(--button-text-ghost); background: transparent; }
+.button--ghost:hover:not(:disabled) { background: var(--button-bg-ghost-hover); }
+.button--ghost:active:not(:disabled) { background: var(--button-bg-secondary-active); }
+.button--ghost:disabled { color: var(--color-text-muted); }
+/* Фокус не переопределяется: работает общее правило :focus-visible из базовых стилей. */
 
 /* B. Поля и списки выбора. */
-/* TODO: .input, .select, ::placeholder, :focus, [aria-invalid="true"], :disabled */
+.input, .select {
+  width: 100%; min-width: 0; min-height: var(--control-height);
+  padding: 0 var(--control-padding-inline);
+  color: var(--control-text); background: var(--control-bg);
+  border: var(--control-border-width) solid var(--control-border); border-radius: var(--control-radius);
+}
+.select { padding-inline-end: var(--space-2); cursor: pointer; }
+.select--toolbar { width: auto; min-height: calc(var(--control-height) - var(--space-2)); }
+.input::placeholder { color: var(--control-placeholder); opacity: 1; }
+.input:focus, .select:focus { border-color: var(--control-border-focus); }
+.input:disabled, .select:disabled { color: var(--color-text-muted); background: var(--control-bg-disabled); cursor: not-allowed; }
+/* Ошибка: граница 2 px + связанный текст (aria-describedby); цвет — не единственный признак. */
+.input[aria-invalid="true"] {
+  border: var(--control-border-width-invalid) solid var(--color-error);
+  padding-inline: calc(var(--control-padding-inline) - 1px);
+}
 
-/* C. Уведомления. */
-/* TODO: .alert, .alert__symbol, .alert--info, --success, --error */
-/* Самостоятельная работа: .alert--warning */
+/* C. Уведомления: символ + заголовок + текст, цвета — через локальные токены варианта. */
+.alert {
+  --alert-fg: var(--color-text);
+  --alert-bg: var(--color-surface-subtle);
+  display: grid; grid-template-columns: var(--alert-symbol-size) minmax(0, 1fr); gap: var(--space-3); align-items: start;
+  padding: var(--alert-padding); color: var(--alert-fg); background: var(--alert-bg);
+  border: 1px solid currentColor; border-radius: var(--alert-radius);
+  overflow-wrap: anywhere;
+}
+.alert__symbol {
+  display: grid; place-items: center; width: var(--alert-symbol-size); height: var(--alert-symbol-size);
+  border: 1.5px solid currentColor; border-radius: 50%;
+  font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); line-height: 1;
+}
+.alert strong { display: block; margin-bottom: var(--space-1); line-height: var(--line-height-tight); }
+.alert p { margin: 0; font-size: var(--font-size-sm); }
+.alert--info { --alert-fg: var(--color-info); --alert-bg: var(--color-info-bg); }
+.alert--success { --alert-fg: var(--color-success); --alert-bg: var(--color-success-bg); }
+.alert--error { --alert-fg: var(--color-error); --alert-bg: var(--color-error-bg); }
+/* Самостоятельная работа: предупреждение о сроке ответа. */
+.alert--warning { --alert-fg: var(--color-warning); --alert-bg: var(--color-warning-bg); }
 
 @media (max-width: 780px) {
   .hero, .section-grid { grid-template-columns: minmax(0, 1fr); }
@@ -95,6 +145,9 @@ h2 { font-size: var(--font-size-xl); line-height: var(--line-height-tight); lett
   .section__heading { display: block; }
   .section__heading > p { margin-top: var(--space-2) !important; }
   .toolbar__field { flex-wrap: wrap; }
+  .toolbar, .toolbar__field { width: 100%; }
+  .toolbar__field .select--toolbar { flex: 1 1 8rem; }
+  .button-list .button { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
