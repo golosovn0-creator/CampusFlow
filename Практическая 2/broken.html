@@ -12,26 +12,25 @@
   </header>
   <nav aria-label="Основная навигация">
     <ul>
-      <p>Меню</p>
       <li><a href="index.html">Обращения</a></li>
       <li><a href="create-ticket.html" aria-current="page">Создать обращение</a></li>
     </ul>
   </nav>
   <main id="main-content">
-    <a href="index.html"><button type="button">Назад к списку</button></a>
+    <p><a href="index.html">Назад к списку обращений</a></p>
     <h1>Создать обращение</h1>
     <p>Все поля обязательны для заполнения.</p>
-    <img src="assets/images/help-desk.svg" width="640" height="170">
+    <img src="assets/images/help-desk.svg" width="640" height="170" alt="">
 
     <form action="#" method="post">
       <div>
         <label for="customer-name">Имя</label>
-        <input id="customer_name" name="customerName" type="text" autocomplete="name" required>
+        <input id="customer-name" name="customerName" type="text" autocomplete="name" required>
       </div>
 
       <div>
         <label for="email">Email</label>
-        <input id="email" name="email" type="emial" autocomplete="email" required>
+        <input id="email" name="email" type="email" autocomplete="email" required>
       </div>
 
       <div>
@@ -58,7 +57,8 @@
 
       <div>
         <label for="description">Описание проблемы</label>
-        <textarea id="title" name="description" rows="7" required></textarea>
+        <textarea id="description" name="description" rows="7" required></textarea>
+      </div>
 
       <div>
         <label>
