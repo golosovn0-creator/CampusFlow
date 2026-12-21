@@ -1,0 +1,84 @@
+/*
+ * Токены, снятые с макета catalog-1440.svg (viewport 1440 × 1024).
+ * Все повторяющиеся значения — здесь; в компонентах только var(...).
+ */
+
+/* Шрифт макета: DejaVu Sans (подмножество латиница + кириллица, лицензия в fonts/LICENSE.txt).
+   Тот же шрифт, что в макете, — иначе ширина текста и переносы не совпадут. */
+@font-face {
+  font-family: 'CF DejaVu Sans';
+  src: url('../fonts/DejaVuSans.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CF DejaVu Sans';
+  src: url('../fonts/DejaVuSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Геометрия страницы */
+  --container: 1332px; /* 1440 − 2 × 54 */
+  --page-pad: clamp(16px, 3.75vw, 54px); /* 54 px при 1440, плавно уменьшается */
+  --header-h: 84px;
+  --sidebar-w: 216px;
+  --logo-col: 244px; /* nav начинается с x = 310: 54 + 244 + gap 12 */
+
+  /* Шкала отступов: шаг 4 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-13: 52px;
+
+  /* Внутренние поля компонентов (из макета, не кратны 4) */
+  --card-pad: 18px;
+  --panel-pad: 22px;
+
+  /* Размеры элементов управления */
+  --control-lg: 52px; /* поиск, сортировка */
+  --control-md: 48px; /* «Сбросить» */
+  --control-sm: 44px; /* поиск в шапке, select и кнопка в панели */
+  --control-xs: 40px; /* пагинация, логотип, аватар */
+  --pill-h: 36px; /* чипы и теги */
+  --pill-min: 76px;
+
+  /* Скругления */
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* Типографика (rem: масштабируется вместе с системным размером шрифта) */
+  --font: 'CF DejaVu Sans', 'DejaVu Sans', 'Segoe UI', system-ui, sans-serif;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-19: 1.1875rem;
+  --fs-22: 1.375rem;
+  --fs-h1: clamp(1.75rem, 1rem + 1.6vw, 2.125rem); /* 28 → 34 px */
+
+  /* Цвета макета */
+  --c-bg: #f4f7fb;
+  --c-surface: #fff;
+  --c-border: #d9e2ec;
+  --c-text: #172033;
+  --c-muted: #667085;
+  --c-accent: #3b5ccc;
+  --c-accent-soft: #eef2ff;
+  --c-seats: #0e8073; /* #12a594 из макета затемнён до контраста 4.8 : 1 */
+  --c-favorite: #d14343;
+}
