@@ -25,7 +25,13 @@
             <option value="dark">Тёмная</option>
           </select>
         </div>
-        <!-- САМОСТОЯТЕЛЬНАЯ РАБОТА: добавьте здесь переключатель плотности -->
+        <div class="toolbar__field">
+          <label for="density-select">Плотность</label>
+          <select id="density-select" class="select select--toolbar">
+            <option value="normal">Обычная</option>
+            <option value="compact">Компактная</option>
+          </select>
+        </div>
       </div>
     </header>
 
@@ -106,7 +112,7 @@
             <div class="alert alert--info" role="status"><span class="alert__symbol" aria-hidden="true">i</span><div><strong>Информация</strong><p>Заявка будет обработана в течение рабочего дня.</p></div></div>
             <div class="alert alert--success" role="status"><span class="alert__symbol" aria-hidden="true">✓</span><div><strong>Сохранено</strong><p>Изменения успешно применены к проекту.</p></div></div>
             <div class="alert alert--error" role="alert"><span class="alert__symbol" aria-hidden="true">!</span><div><strong>Ошибка</strong><p>Не удалось отправить форму. Проверьте данные.</p></div></div>
-            <!-- САМОСТОЯТЕЛЬНАЯ РАБОТА: добавьте предупреждение warning -->
+            <div class="alert alert--warning" role="status"><span class="alert__symbol" aria-hidden="true">!</span><div><strong>Предупреждение: срок ответа истекает</strong><p>До окончания срока ответа по заявке HD-2048 осталось 30 минут. Не откладывайте обработку заявки.</p></div></div>
           </div>
         </section>
       </div>
