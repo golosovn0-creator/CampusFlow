@@ -14,7 +14,7 @@ not ok 2 - 02 — унаследованные стили импортирова
   ---
   duration_ms: 0.666974
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:15:1'
+  location: '<project>/tests/architecture.test.mjs:15:1'
   failureType: 'testCodeFailure'
   error: |-
     The input did not match the regular expression /@import\s+url\(['"]\.\/legacy\.css['"]\)\s+layer\(legacy\)/. Input:
@@ -43,7 +43,7 @@ not ok 2 - 02 — унаследованные стили импортирова
     
   operator: 'match'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:16:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:16:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -56,7 +56,7 @@ not ok 3 - 03 — архитектура не использует !important
   ---
   duration_ms: 0.327391
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:18:1'
+  location: '<project>/tests/architecture.test.mjs:18:1'
   failureType: 'testCodeFailure'
   error: |-
     Найдены !important в одном из CSS-файлов
@@ -69,7 +69,7 @@ not ok 3 - 03 — архитектура не использует !important
   actual: true
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:19:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:19:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -82,7 +82,7 @@ not ok 4 - 04 — модальное окно открывается через 
   ---
   duration_ms: 0.37785
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:21:1'
+  location: '<project>/tests/architecture.test.mjs:21:1'
   failureType: 'testCodeFailure'
   error: |-
     The input did not match the regular expression /\.showModal\s*\(/. Input:
@@ -189,7 +189,7 @@ not ok 4 - 04 — модальное окно открывается через 
     
   operator: 'match'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:22:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:22:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -202,7 +202,7 @@ not ok 5 - 05 — состояния focus-visible описаны для кно�
   ---
   duration_ms: 0.476878
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:25:1'
+  location: '<project>/tests/architecture.test.mjs:25:1'
   failureType: 'testCodeFailure'
   error: |-
     The input did not match the regular expression /\.ui-button:focus-visible\b/. Input:
@@ -357,7 +357,7 @@ not ok 5 - 05 — состояния focus-visible описаны для кно�
     
   operator: 'match'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:26:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:26:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -370,7 +370,7 @@ not ok 6 - 06 — переключатель не скрыт через display:
   ---
   duration_ms: 0.321922
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:29:1'
+  location: '<project>/tests/architecture.test.mjs:29:1'
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /\.ui-switch\s+input\s*\{[^}]*display\s*:\s*none/is. Input:
@@ -495,7 +495,7 @@ not ok 6 - 06 — переключатель не скрыт через display:
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:30:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:30:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -508,7 +508,7 @@ not ok 7 - 07 — визуальные стили компонентов зав�
   ---
   duration_ms: 0.305141
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:33:1'
+  location: '<project>/tests/architecture.test.mjs:33:1'
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /#[0-9a-f]{3,8}\b/i. Input:
@@ -663,7 +663,7 @@ not ok 7 - 07 — визуальные стили компонентов зав�
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:34:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:34:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -676,7 +676,7 @@ not ok 8 - 08 — глобальный .is-danger не должен переза
   ---
   duration_ms: 0.869501
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:36:1'
+  location: '<project>/tests/architecture.test.mjs:36:1'
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /(^|\n)\s*\.is-danger\s*\{/m. Input:
@@ -737,7 +737,7 @@ not ok 8 - 08 — глобальный .is-danger не должен переза
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:37:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:37:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -750,7 +750,7 @@ not ok 9 - 09 — ошибки поля показываются по aria-inval
   ---
   duration_ms: 0.322802
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:39:1'
+  location: '<project>/tests/architecture.test.mjs:39:1'
   failureType: 'testCodeFailure'
   error: |-
     The input did not match the regular expression /\.ui-field:has\(input\[aria-invalid=['"]true['"]\]\)/. Input:
@@ -791,7 +791,7 @@ not ok 9 - 09 — ошибки поля показываются по aria-inval
     
   operator: 'match'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:40:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:40:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -804,7 +804,7 @@ not ok 10 - 10 — компонентные CSS не содержат фикси
   ---
   duration_ms: 0.438788
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:43:1'
+  location: '<project>/tests/architecture.test.mjs:43:1'
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /min-width\s*:\s*(?:20|22)rem/. Input:
@@ -929,7 +929,7 @@ not ok 10 - 10 — компонентные CSS не содержат фикси
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:44:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:44:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -942,7 +942,7 @@ not ok 11 - 11 — кнопка имеет один базовый блок .ui-
   ---
   duration_ms: 0.215069
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:46:1'
+  location: '<project>/tests/architecture.test.mjs:46:1'
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
@@ -955,7 +955,7 @@ not ok 11 - 11 — кнопка имеет один базовый блок .ui-
   actual: 2
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:47:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:47:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -968,7 +968,7 @@ not ok 12 - 12 — предусмотрен режим reduced motion
   ---
   duration_ms: 0.319877
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:49:1'
+  location: '<project>/tests/architecture.test.mjs:49:1'
   failureType: 'testCodeFailure'
   error: |-
     The input did not match the regular expression /prefers-reduced-motion\s*:\s*reduce/. Input:
@@ -1137,7 +1137,7 @@ not ok 12 - 12 — предусмотрен режим reduced motion
     
   operator: 'match'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:50:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:50:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -1150,7 +1150,7 @@ not ok 13 - 13 — отсутствует опасный :is со смешанн
   ---
   duration_ms: 0.158668
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:52:1'
+  location: '<project>/tests/architecture.test.mjs:52:1'
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /:is\([^)]*#[a-z]/i. Input:
@@ -1305,7 +1305,7 @@ not ok 13 - 13 — отсутствует опасный :is со смешанн
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:53:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:53:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -1336,7 +1336,7 @@ not ok 17 - 17 — модификаторы риска не зависят от 
   ---
   duration_ms: 0.213507
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:67:1'
+  location: '<project>/tests/architecture.test.mjs:67:1'
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /class=['"][^'"]*\bis-danger\b/. Input:
@@ -1443,7 +1443,7 @@ not ok 17 - 17 — модификаторы риска не зависят от 
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:68:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:68:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -1456,7 +1456,7 @@ not ok 18 - 18 — провайдерские селекторы не нацел
   ---
   duration_ms: 0.137258
   type: 'test'
-  location: '/tmp/cf-gh/Практическая 6/tests/architecture.test.mjs:70:1'
+  location: '<project>/tests/architecture.test.mjs:70:1'
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /(^|\n)\s*(?:#workbench|button\s*\{|input\s*\{|\.ui-card|\.ui-button)/m. Input:
@@ -1487,7 +1487,7 @@ not ok 18 - 18 — провайдерские селекторы не нацел
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///tmp/cf-gh/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%206/tests/architecture.test.mjs:71:10)
+    TestContext.<anonymous> (file://<project>/tests/architecture.test.mjs:71:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)

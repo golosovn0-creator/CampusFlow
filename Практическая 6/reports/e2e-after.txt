@@ -1,0 +1,16 @@
+
+Running 11 tests using 1 worker
+
+  ✓   1 tests/browser/extra.spec.js:26:3 › alerts and tags keep WCAG AA contrast in light theme (201ms)
+  ✓   2 tests/browser/extra.spec.js:26:3 › alerts and tags keep WCAG AA contrast in dark theme (193ms)
+  ✓   3 tests/browser/extra.spec.js:45:1 › danger tag, danger alert and danger button stay independent families (136ms)
+  ✓   4 tests/browser/extra.spec.js:56:1 › vendor widget keeps its look and does not leak into the library (134ms)
+  ✓   5 tests/browser/extra.spec.js:66:1 › reduced motion removes hover movement (179ms)
+  ✓   6 tests/browser/ui.spec.js:3:1 › native dialog is truly modal and Escape restores focus (195ms)
+  ✓   7 tests/browser/ui.spec.js:15:1 › switch is keyboard reachable and Space toggles it (114ms)
+  ✓   8 tests/browser/ui.spec.js:24:1 › field does not display error before user interacts (145ms)
+  ✓   9 tests/browser/ui.spec.js:35:1 › no horizontal viewport overflow at 320, 375, 768, 1024, 1440, 1920 (365ms)
+  ✓  10 tests/browser/ui.spec.js:44:1 › primary button uses theme tokens (271ms)
+  ✓  11 tests/browser/ui.spec.js:52:1 › alert is dismissible and restore action works (191ms)
+
+  11 passed (3.1s)

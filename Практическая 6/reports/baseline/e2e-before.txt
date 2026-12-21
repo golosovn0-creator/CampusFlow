@@ -23,7 +23,7 @@ Running 6 tests using 1 worker
       10 |   await page.keyboard.press('Escape');
       11 |   await expect(dialog).toBeHidden();
       12 |   await expect(trigger).toBeFocused();
-        at /tmp/cf-gh/Практическая 6/tests/browser/ui.spec.js:9:67
+        at <project>/tests/browser/ui.spec.js:9:67
 
     Error Context: test-results/ui-native-dialog-is-truly-modal-and-Escape-restores-focus/error-context.md
 
@@ -50,7 +50,7 @@ Running 6 tests using 1 worker
       20 |   await page.keyboard.press('Space');
       21 |   await expect(control).toBeChecked();
       22 | });
-        at /tmp/cf-gh/Практическая 6/tests/browser/ui.spec.js:19:25
+        at <project>/tests/browser/ui.spec.js:19:25
 
     Error Context: test-results/ui-switch-is-keyboard-reachable-and-Space-toggles-it/error-context.md
 
@@ -67,7 +67,7 @@ Running 6 tests using 1 worker
       33 | });
       34 |
       35 | test('no horizontal viewport overflow at 320, 375, 768, 1024, 1440, 1920', async ({ page }) => {
-        at /tmp/cf-gh/Практическая 6/tests/browser/ui.spec.js:32:32
+        at <project>/tests/browser/ui.spec.js:32:32
 
     Error Context: test-results/ui-field-does-not-display-error-before-user-interacts/error-context.md
 
@@ -87,7 +87,7 @@ Running 6 tests using 1 worker
       41 |   }
       42 | });
       43 |
-        at /tmp/cf-gh/Практическая 6/tests/browser/ui.spec.js:40:48
+        at <project>/tests/browser/ui.spec.js:40:48
 
     Error Context: test-results/ui-no-horizontal-viewport--9ebb3--320-375-768-1024-1440-1920/error-context.md
 
@@ -107,7 +107,7 @@ Running 6 tests using 1 worker
       50 | });
       51 |
       52 | test('alert is dismissible and restore action works', async ({ page }) => {
-        at /tmp/cf-gh/Практическая 6/tests/browser/ui.spec.js:49:92
+        at <project>/tests/browser/ui.spec.js:49:92
 
     Error Context: test-results/ui-primary-button-uses-theme-tokens/error-context.md
 
