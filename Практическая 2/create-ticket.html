@@ -13,11 +13,61 @@
   <nav aria-label="Основная навигация">
     <ul>
       <li><a href="index.html">Обращения</a></li>
-      <li><a href="create-ticket.html">Создать обращение</a></li>
+      <li><a href="create-ticket.html" aria-current="page">Создать обращение</a></li>
     </ul>
   </nav>
   <main id="main-content">
-    <!-- Уникальное содержимое страницы -->
+    <h1>Создать обращение</h1>
+    <p>Все поля обязательны для заполнения.</p>
+
+    <form action="#" method="post">
+      <div>
+        <label for="customer-name">Имя</label>
+        <input id="customer-name" name="customerName" type="text" autocomplete="name" required>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <div>
+        <label for="title">Тема обращения</label>
+        <input id="title" name="title" type="text" required>
+      </div>
+
+      <div>
+        <label for="category">Категория</label>
+        <select id="category" name="category" required>
+          <option value="">Выберите категорию</option>
+          <option value="access">Доступ</option>
+          <option value="software">Программное обеспечение</option>
+          <option value="hardware">Оборудование</option>
+          <option value="other">Другое</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Приоритет</legend>
+        <label><input type="radio" name="priority" value="normal" checked> Обычный</label>
+        <label><input type="radio" name="priority" value="high"> Высокий</label>
+      </fieldset>
+
+      <div>
+        <label for="description">Описание проблемы</label>
+        <textarea id="description" name="description" rows="7" required></textarea>
+      </div>
+
+      <div>
+        <label>
+          <input type="checkbox" name="consent" required>
+          Подтверждаю корректность введенных данных
+        </label>
+      </div>
+
+      <button type="submit">Отправить обращение</button>
+      <button type="reset">Очистить форму</button>
+    </form>
   </main>
   <footer>
     <p>Учебный проект Help Desk</p>
