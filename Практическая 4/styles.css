@@ -1,0 +1,845 @@
+/* Практическая работа № 4 — каталог учебных проектов.
+   Внешняя сетка и карточки — CSS Grid, внутренности — Flexbox,
+   блок «От макета к адаптивной системе» — Container Query.
+   Перестройка композиции — два медиазапроса: 58rem и 30rem. */
+
+/* Шаг 1. Переменные, reset, типографика и контейнер */
+
+:root {
+  /* ширина и поля страницы: 36 px на десктопе, 20 px на 768, 14 px на телефоне */
+  --container: 87.5rem;
+  --page-pad: clamp(14px, 6.25vw - 28px, 36px);
+  --sidebar: 245px;
+
+  /* шкала интервалов */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 18px;
+  --space-5: 24px;
+  --space-6: 28px;
+  --space-7: 36px;
+
+  /* сетка карточек */
+  --card-min: 17.5rem;
+  --gap: 18px;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 14px;
+  --radius-xl: 18px;
+
+  /* типографика */
+  --font: arial, 'Liberation Sans', 'Helvetica Neue', helvetica, sans-serif;
+  --fs-10: 0.625rem;
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-18: 1.125rem;
+  --fs-28: 1.75rem;
+  --fs-h1: clamp(2.25rem, 4.1vw - 3px, 3.5rem);
+
+  /* цвета, сняты с макета */
+  --c-text: #000;
+  --c-muted: #536078;
+  --c-subtle: #7a88a1;
+  --c-faint: #8f9bae;
+  --c-line: #dbe2f3;
+  --c-accent-line: #ccd5f9;
+  --c-tint: #eef1fe;
+  --c-tip: #f0f3ff;
+  --c-tip-text: #5f6fa3;
+  --c-navy: #17274d;
+  --c-navy-2: #243965;
+  --c-navy-line: #46608f;
+  --c-focus: #2563eb;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--c-text);
+  background: #fff;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+fieldset {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  color: #fff;
+  background: var(--c-navy);
+  border-radius: var(--radius-m);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.container {
+  width: min(100% - 2 * var(--page-pad), var(--container));
+  margin-inline: auto;
+}
+
+main:focus {
+  outline: none;
+}
+
+.eyebrow {
+  font-size: var(--fs-10);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Шаг 2. Шапка и hero: Flexbox / Grid */
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 55px;
+  align-items: center;
+  min-height: 80px;
+  padding-block: var(--space-2);
+}
+
+.brand {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 1.2813rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.brand-icon {
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.brand-light {
+  color: #66758a;
+}
+
+.site-nav {
+  margin-right: auto;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 35px;
+}
+
+.site-nav a {
+  display: block;
+  padding-block: var(--space-2);
+  font-weight: 700;
+  color: var(--c-muted);
+}
+
+.site-nav .nav-active {
+  color: var(--c-text);
+}
+
+.site-nav a:hover {
+  color: var(--c-text);
+}
+
+.header-note {
+  font-size: var(--fs-12);
+  color: #8090a4;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-5) 48px;
+  align-items: end;
+  padding-block: 66px 57px;
+}
+
+.hero h1 {
+  margin-block: 22px 18px;
+  font-size: var(--fs-h1);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.hero-lead {
+  max-width: 38rem;
+  font-size: var(--fs-15);
+  line-height: 1.55;
+}
+
+.hero-stat {
+  display: grid;
+  gap: 3px;
+  width: 228px;
+  margin-bottom: 6px;
+  padding-left: 26px;
+  font-size: var(--fs-12);
+  line-height: 1.5;
+  border-left: 1px solid #d5dbea;
+}
+
+.hero-stat strong {
+  font-size: 3.375rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* Шаг 3. Основная двухколоночная сетка: фильтры + каталог */
+
+.content-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  gap: var(--space-7) var(--space-6);
+  align-items: start;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  padding: 23px var(--space-5);
+}
+
+.filters-form {
+  display: flex;
+  flex-direction: column;
+  gap: 41px;
+}
+
+.sidebar-title {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-title h2 {
+  font-size: var(--fs-18);
+  line-height: 1.3;
+}
+
+.sidebar-title span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.filters fieldset {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters fieldset + fieldset {
+  margin-top: 9px;
+}
+
+.filters legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+.filters label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--fs-12);
+  line-height: 1.25;
+  color: var(--c-muted);
+  cursor: pointer;
+}
+
+.filters input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.filters em {
+  margin-left: auto;
+  font-style: normal;
+  color: #9aa5b6;
+}
+
+.reset {
+  min-height: 45px;
+  margin-top: 12px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-14);
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid var(--c-accent-line);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: var(--c-tint);
+}
+
+.aside-tip {
+  display: grid;
+  gap: 9px;
+  padding: 22px var(--space-4) var(--space-4) 16px;
+  font-size: var(--fs-11);
+  line-height: 1.6;
+  color: var(--c-tip-text);
+  background: var(--c-tip);
+  border-radius: 12px;
+}
+
+.aside-tip__icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Шаг 4. CSS Grid карточек: auto-fit + minmax() */
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-block: 2px 21px;
+}
+
+.section-heading h2 {
+  margin-top: 9px;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.count {
+  font-weight: 400;
+  color: #9aa5b5;
+}
+
+.sort {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  padding-bottom: 4px;
+  font-size: var(--fs-12);
+}
+
+.sort select {
+  width: 7.875rem;
+  min-width: 0;
+  padding: var(--space-2) 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  gap: var(--gap);
+}
+
+/* Шаг 5. Внутренний Flexbox карточки и выравнивание кнопок */
+
+.cards-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.project-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: var(--radius-l);
+}
+
+.project-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--c-tint);
+}
+
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-4);
+}
+
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge {
+  padding: 6px var(--space-2);
+  font-size: var(--fs-10);
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--c-tint);
+  border-radius: var(--radius-s);
+}
+
+.level {
+  font-size: var(--fs-10);
+  color: #909aab;
+}
+
+.project-card h3 {
+  margin-top: 18px;
+  font-size: var(--fs-18);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.project-description {
+  min-height: 3em; /* две строки: технологии в соседних карточках стоят на одной линии */
+  margin-top: 8px;
+  font-size: var(--fs-12);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tech {
+  margin-top: 12px;
+  font-size: var(--fs-11);
+  color: var(--c-subtle);
+}
+
+.card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 36px;
+  font-size: var(--fs-10);
+  color: #8693a7;
+}
+
+.card-link {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  margin-top: 16px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-12);
+  font-weight: 700;
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+}
+
+.card-link:hover {
+  background: var(--c-tint);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+  font-size: var(--fs-11);
+}
+
+.pagination button {
+  padding: var(--space-2) 6px;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Шаг 6. Сложный блок .feature со сменой композиции (Container Query) */
+
+.feature {
+  container-type: inline-size;
+  margin-top: 69px;
+}
+
+.feature__inner {
+  display: grid;
+  gap: clamp(30px, 5cqi, 36px);
+  padding: clamp(15px, 4cqi, 28px);
+  color: #c4cee1;
+  background: var(--c-navy);
+  border-radius: var(--radius-xl);
+}
+
+.feature-copy {
+  padding: 12px 8px 0;
+}
+
+.feature .eyebrow {
+  color: #a8b9ff;
+}
+
+.feature :focus-visible {
+  outline-color: #fff;
+}
+
+.feature h2 {
+  margin-block: 22px 18px;
+  font-size: clamp(1.75rem, 2.4cqi + 7px, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.feature-copy p:not(.eyebrow) {
+  max-width: 30rem;
+  font-size: var(--fs-13);
+  line-height: 1.7;
+}
+
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: center;
+  margin-top: 29px;
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+.feature-actions .primary {
+  display: inline-flex;
+  gap: 28px;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) 16px;
+  color: #2544b8;
+  background: #e9efff;
+  border-radius: var(--radius-m);
+}
+
+.feature-actions .secondary {
+  color: #d4defa;
+}
+
+.feature-actions a:hover {
+  text-decoration: underline;
+}
+
+.feature-panel {
+  display: grid;
+  gap: 12px;
+  padding: clamp(20px, 4cqi, 28px);
+  background: var(--c-navy-2);
+  border: 1px solid var(--c-navy-line);
+  border-radius: var(--radius-l);
+}
+
+.mini-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+  margin-bottom: 11px;
+  font-size: var(--fs-10);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #aebee1;
+  text-transform: uppercase;
+}
+
+.viewport-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.viewport-bars li {
+  width: var(--w);
+  min-width: 54px;
+  padding: 6px var(--space-2);
+  font-size: var(--fs-10);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+  background: linear-gradient(90deg, #5f84e8, #a2b7fd);
+  border-radius: 3px;
+}
+
+.feature-panel figcaption {
+  margin-top: 6px;
+  font-size: var(--fs-11);
+  color: #adc0e5;
+}
+
+@container (width >= 50rem) {
+  .feature__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 4.8cqi - 6px, 60px);
+    align-items: start;
+    padding: clamp(20px, 2.4cqi - 3px, 30px);
+  }
+
+  .feature-copy {
+    padding: 22px clamp(16px, 1cqi + 6px, 20px) 0;
+  }
+}
+
+/* Подвал */
+
+.site-footer {
+  margin-top: 80px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 28px 29px;
+  font-size: var(--fs-12);
+  color: #8893a3;
+}
+
+.footer-inner strong {
+  font-size: 1.0625rem;
+}
+
+/* Шаг 7. Адаптация: фильтры над каталогом, когда рядом с ними
+   помещается только одна колонка карточек (ширина < 58rem ≈ 928 px) */
+
+@media (width <= 58rem) {
+  .header-note {
+    display: none;
+  }
+
+  .site-nav {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .hero {
+    padding-block: 46px 44px;
+  }
+
+  .content-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    padding: var(--space-4) var(--space-4) 29px;
+  }
+
+  .filters-form {
+    flex-flow: row wrap;
+    gap: 38px var(--space-4);
+    align-items: flex-start;
+  }
+
+  .filters fieldset + fieldset {
+    margin-top: 0;
+  }
+
+  .reset {
+    margin-top: 0;
+    padding-inline: 20px;
+  }
+
+  .sidebar-title {
+    width: 100%;
+  }
+
+  .aside-tip {
+    display: none;
+  }
+}
+
+/* Телефон: меню и hero сокращаются, статистика уходит под текст */
+
+@media (width <= 30rem) {
+  :root {
+    --gap: 16px;
+  }
+
+  .header-inner {
+    min-height: 60px;
+  }
+
+  .brand {
+    gap: 10px;
+    font-size: 1.0938rem;
+  }
+
+  .site-nav {
+    margin-top: 6px;
+  }
+
+  .site-nav a {
+    font-size: 0.6563rem;
+  }
+
+  .site-nav__secondary,
+  .footer-note,
+  .desktop-break {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 15px;
+  }
+
+  .hero-lead {
+    line-height: 1.45;
+  }
+
+  .hero-stat {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #d5dbea;
+    border-left: 0;
+  }
+
+  .hero-stat strong {
+    font-size: 2.5rem;
+  }
+
+  .filters {
+    padding-bottom: 27px;
+  }
+
+  .filters-form {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .filters fieldset + fieldset {
+    margin-top: 9px;
+  }
+
+  .sidebar-title {
+    margin-bottom: 17px;
+  }
+
+  .reset {
+    margin-top: 6px;
+  }
+
+  .section-heading {
+    row-gap: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.625rem;
+  }
+
+  .project-description {
+    min-height: 0;
+  }
+
+  .feature {
+    margin-top: 56px;
+  }
+
+  .feature-copy {
+    padding-top: 21px;
+  }
+
+  .site-footer {
+    margin-top: 40px;
+  }
+
+  .sort {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+}
