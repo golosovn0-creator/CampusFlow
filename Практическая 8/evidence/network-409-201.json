@@ -1,0 +1,48 @@
+[
+  {
+    "method": "POST",
+    "url": "/api/bookings",
+    "status": 409,
+    "request": {
+      "spaceId": 2,
+      "date": "2026-12-22",
+      "startHour": 12,
+      "hours": 2,
+      "people": 4,
+      "serviceIds": [
+        "projector"
+      ]
+    },
+    "response": {
+      "message": "Помещение уже занято на выбранное время"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "/api/bookings",
+    "status": 201,
+    "request": {
+      "spaceId": 2,
+      "date": "2026-12-22",
+      "startHour": 14,
+      "hours": 2,
+      "people": 4,
+      "serviceIds": [
+        "projector"
+      ]
+    },
+    "response": {
+      "id": 104,
+      "spaceId": 2,
+      "date": "2026-12-22",
+      "startHour": 14,
+      "hours": 2,
+      "people": 4,
+      "serviceIds": [
+        "projector"
+      ],
+      "total": 2900,
+      "seed": false
+    }
+  }
+]

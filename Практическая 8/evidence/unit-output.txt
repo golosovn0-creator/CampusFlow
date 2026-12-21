@@ -1,0 +1,56 @@
+
+> spacebook-practice@1.0.0 test:unit
+> node --test tests/unit/pricing.test.js
+
+TAP version 13
+# Subtest: контрольные суммы из задания
+ok 1 - контрольные суммы из задания
+  ---
+  duration_ms: 0.821384
+  type: 'test'
+  ...
+# Subtest: скидка с 4 часов, услуги разово и без скидки
+ok 2 - скидка с 4 часов, услуги разово и без скидки
+  ---
+  duration_ms: 1.29444
+  type: 'test'
+  ...
+# Subtest: округление только в конце
+ok 3 - округление только в конце
+  ---
+  duration_ms: 0.150756
+  type: 'test'
+  ...
+# Subtest: без даты расчёт предварительный, без часов — нет цены
+ok 4 - без даты расчёт предварительный, без часов — нет цены
+  ---
+  duration_ms: 0.095637
+  type: 'test'
+  ...
+# Subtest: календарные даты и выходные
+ok 5 - календарные даты и выходные
+  ---
+  duration_ms: 0.142775
+  type: 'test'
+  ...
+# Subtest: полуоткрытые интервалы и свободные начала
+ok 6 - полуоткрытые интервалы и свободные начала
+  ---
+  duration_ms: 0.193838
+  type: 'test'
+  ...
+# Subtest: валидация шага 2 и guard
+ok 7 - валидация шага 2 и guard
+  ---
+  duration_ms: 0.28785
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47.384915
