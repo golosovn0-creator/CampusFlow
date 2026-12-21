@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Учебные мероприятия — CampusFlow</title>
+    <link rel="preload" href="fonts/DejaVuSans.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="fonts/DejaVuSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/catalog.css" />
+    <script src="js/dev-tools.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <span class="logo__mark" aria-hidden="true">CF</span>
+          <span class="logo__text">CampusFlow</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html" aria-current="page">Каталог</a></li>
+            <li><a class="site-nav__link" href="#my-events">Мои события</a></li>
+            <li><a class="site-nav__link" href="#profile">Профиль</a></li>
+          </ul>
+        </nav>
+
+        <form class="site-search" role="search" action="index.html" method="get">
+          <label class="visually-hidden" for="site-search-input">Поиск мероприятий</label>
+          <input
+            class="site-search__input"
+            id="site-search-input"
+            type="search"
+            name="q"
+            placeholder="Поиск"
+            autocomplete="off"
+          />
+        </form>
+
+        <a class="avatar" href="#profile">
+          <span aria-hidden="true">AV</span>
+          <span class="visually-hidden">Профиль: Алексей Вернер</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="container page" id="main" tabindex="-1">
+      <header class="page-header">
+        <h1 class="page-header__title" data-stress="page-title">Учебные мероприятия</h1>
+        <p class="page-header__lead">Найдите лекцию, мастер-класс или встречу по интересам.</p>
+      </header>
+
+      <form class="catalog-controls" role="search" aria-label="Поиск по каталогу">
+        <div class="toolbar">
+          <label class="visually-hidden" for="catalog-query">Поиск по названию или теме</label>
+          <input
+            class="field toolbar__search"
+            id="catalog-query"
+            type="search"
+            name="q"
+            placeholder="Поиск по названию или теме..."
+            autocomplete="off"
+            data-stress="query"
+          />
+
+          <label class="visually-hidden" for="catalog-sort">Сортировка</label>
+          <select class="field field--select toolbar__sort" id="catalog-sort" name="sort">
+            <option value="newest">Сначала новые</option>
+            <option value="date">По дате проведения</option>
+            <option value="seats">Больше свободных мест</option>
+          </select>
+
+          <button class="button button--secondary toolbar__reset" type="reset">Сбросить</button>
+        </div>
+
+        <div class="filter-row">
+          <fieldset class="chips">
+            <legend class="chips__legend">Фильтры</legend>
+            <label class="pill chip">
+              <input class="chip__input" type="radio" name="category" value="all" checked />
+              <span class="chip__text">Все</span>
+            </label>
+            <label class="pill chip">
+              <input class="chip__input" type="radio" name="category" value="frontend" />
+              <span class="chip__text">Frontend</span>
+            </label>
+            <label class="pill chip">
+              <input class="chip__input" type="radio" name="category" value="backend" />
+              <span class="chip__text">Backend</span>
+            </label>
+            <label class="pill chip">
+              <input class="chip__input" type="radio" name="category" value="ux-ui" />
+              <span class="chip__text">UX/UI</span>
+            </label>
+            <label class="pill chip">
+              <input class="chip__input" type="radio" name="category" value="career" />
+              <span class="chip__text">Карьера</span>
+            </label>
+          </fieldset>
+          <p class="filter-row__count" aria-live="polite">24 события</p>
+        </div>
+      </form>
+
+      <div class="catalog-layout">
+        <aside class="filter-panel" aria-labelledby="filter-panel-title">
+          <form class="filter-panel__form">
+            <h2 class="filter-panel__title" id="filter-panel-title">Мои фильтры</h2>
+
+            <div class="filter-panel__group">
+              <label class="filter-panel__label" for="filter-date">Дата</label>
+              <select class="field field--select field--muted" id="filter-date" name="date">
+                <option value="any">Любая дата</option>
+                <option value="week" selected>На этой неделе</option>
+                <option value="month">В этом месяце</option>
+              </select>
+            </div>
+
+            <fieldset class="filter-panel__group">
+              <legend class="filter-panel__label">Формат</legend>
+              <label class="option">
+                <input
+                  class="option__input"
+                  type="checkbox"
+                  name="format"
+                  value="offline"
+                  checked
+                />
+                Очно
+              </label>
+              <label class="option">
+                <input class="option__input" type="checkbox" name="format" value="online" />
+                Онлайн
+              </label>
+            </fieldset>
+
+            <fieldset class="filter-panel__group">
+              <legend class="filter-panel__label">Уровень</legend>
+              <label class="option">
+                <input class="option__input" type="radio" name="level" value="all" checked />
+                Для всех
+              </label>
+              <label class="option">
+                <input class="option__input" type="radio" name="level" value="beginner" />
+                Начальный
+              </label>
+              <label class="option">
+                <input class="option__input" type="radio" name="level" value="advanced" />
+                Продвинутый
+              </label>
+            </fieldset>
+
+            <button class="button button--primary filter-panel__submit" type="submit">
+              Применить
+            </button>
+          </form>
+        </aside>
+
+        <section class="catalog-results" aria-labelledby="results-title">
+          <h2 class="visually-hidden" id="results-title">Результаты поиска</h2>
+
+          <ul class="event-grid">
+            <li>
+              <article class="event-card">
+                <div class="event-card__cover" aria-hidden="true">
+                  <span class="event-card__icon"></span>
+                </div>
+                <p class="pill tag event-card__tag">Frontend</p>
+                <h3 class="event-card__title">
+                  <a class="event-card__link" href="#semantic-html" data-stress="card-title"
+                    >Семантический HTML</a
+                  >
+                </h3>
+                <p class="event-card__meta">
+                  <time datetime="2026-09-18T16:00">18 сен · 16:00</time> ·
+                  <span data-stress="card-place">ауд. 304</span>
+                </p>
+                <p class="event-card__seats" data-stress="card-seats">18 мест</p>
+                <button class="favorite" type="button" aria-pressed="false">
+                  <span class="favorite__icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">В избранное: Семантический HTML</span>
+                </button>
+              </article>
+            </li>
+            <li>
+              <article class="event-card">
+                <div class="event-card__cover" aria-hidden="true">
+                  <span class="event-card__icon"></span>
+                </div>
+                <p class="pill tag event-card__tag">Инструменты</p>
+                <h3 class="event-card__title">
+                  <a class="event-card__link" href="#git-basics">Git без страха</a>
+                </h3>
+                <p class="event-card__meta">
+                  <time datetime="2026-09-19T14:30">19 сен · 14:30</time> · online
+                </p>
+                <p class="event-card__seats">8 мест</p>
+                <button class="favorite" type="button" aria-pressed="true">
+                  <span class="favorite__icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">В избранное: Git без страха</span>
+                </button>
+              </article>
+            </li>
+            <li>
+              <article class="event-card">
+                <div class="event-card__cover" aria-hidden="true">
+                  <span class="event-card__icon"></span>
+                </div>
+                <p class="pill tag event-card__tag">UX/UI</p>
+                <h3 class="event-card__title">
+                  <a class="event-card__link" href="#ux-review">UX-разбор интерфейсов</a>
+                </h3>
+                <p class="event-card__meta">
+                  <time datetime="2026-09-21T17:00">21 сен · 17:00</time> · коворкинг
+                </p>
+                <p class="event-card__seats">5 мест</p>
+                <button class="favorite" type="button" aria-pressed="false">
+                  <span class="favorite__icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">В избранное: UX-разбор интерфейсов</span>
+                </button>
+              </article>
+            </li>
+            <li>
+              <article class="event-card">
+                <div class="event-card__cover" aria-hidden="true">
+                  <span class="event-card__icon"></span>
+                </div>
+                <p class="pill tag event-card__tag">Backend</p>
+                <h3 class="event-card__title">
+                  <a class="event-card__link" href="#rest-api">REST API на практике</a>
+                </h3>
+                <p class="event-card__meta">
+                  <time datetime="2026-09-23T15:00">23 сен · 15:00</time> · ауд. 211
+                </p>
+                <p class="event-card__seats">14 мест</p>
+                <button class="favorite" type="button" aria-pressed="false">
+                  <span class="favorite__icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">В избранное: REST API на практике</span>
+                </button>
+              </article>
+            </li>
+            <li>
+              <article class="event-card">
+                <div class="event-card__cover" aria-hidden="true">
+                  <span class="event-card__icon"></span>
+                </div>
+                <p class="pill tag event-card__tag">Карьера</p>
+                <h3 class="event-card__title">
+                  <a class="event-card__link" href="#dev-portfolio">Портфолио разработчика</a>
+                </h3>
+                <p class="event-card__meta">
+                  <time datetime="2026-09-25T18:00">25 сен · 18:00</time> · online
+                </p>
+                <p class="event-card__seats">32 места</p>
+                <button class="favorite" type="button" aria-pressed="false">
+                  <span class="favorite__icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">В избранное: Портфолио разработчика</span>
+                </button>
+              </article>
+            </li>
+            <li>
+              <article class="event-card">
+                <div class="event-card__cover" aria-hidden="true">
+                  <span class="event-card__icon"></span>
+                </div>
+                <p class="pill tag event-card__tag">Frontend</p>
+                <h3 class="event-card__title">
+                  <a class="event-card__link" href="#web-a11y">Доступность в вебе</a>
+                </h3>
+                <p class="event-card__meta">
+                  <time datetime="2026-09-27T13:00">27 сен · 13:00</time> · ауд. 118
+                </p>
+                <p class="event-card__seats">10 мест</p>
+                <button class="favorite" type="button" aria-pressed="true">
+                  <span class="favorite__icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">В избранное: Доступность в вебе</span>
+                </button>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <nav class="pagination" aria-label="Страницы каталога">
+          <ul class="pagination__list">
+            <li>
+              <span class="pagination__item pagination__item--disabled" aria-hidden="true">‹</span>
+            </li>
+            <li><a class="pagination__item" href="?page=1" aria-current="page">1</a></li>
+            <li><a class="pagination__item" href="?page=2">2</a></li>
+            <li><a class="pagination__item" href="?page=3">3</a></li>
+            <li><span class="pagination__item pagination__item--gap">…</span></li>
+            <li><a class="pagination__item" href="?page=8">8</a></li>
+            <li>
+              <a class="pagination__item" href="?page=2" aria-label="Следующая страница">›</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>© 2026 CampusFlow — учебный сервис записи на мероприятия</p>
+      </div>
+    </footer>
+  </body>
+</html>
