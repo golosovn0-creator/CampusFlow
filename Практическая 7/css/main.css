@@ -1,1 +1,385 @@
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif} header,main{max-width:1200px;margin:auto;padding:var(--space)} header{display:flex;justify-content:space-between;align-items:center} .stats,.projects,.toolbar{display:grid;gap:var(--space);margin-block:var(--space)} .stats>div,.project{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space);min-width:0;overflow-wrap:anywhere} .stats strong{display:block;font-size:1.5rem} button,input,select,textarea{font:inherit;max-width:100%;padding:8px;border:1px solid var(--border);border-radius:6px} button{cursor:pointer;background:var(--accent);color:var(--on-accent)} label{display:grid;gap:4px} dialog{max-width:min(480px,90vw);background:var(--surface);color:var(--text);border:1px solid var(--border)} :focus-visible{outline:3px solid var(--accent);outline-offset:3px} [hidden]{display:none!important} /* TODO: desktop grid, responsive toolbar, component states, dialog spacing. */
+/* Project Hub: компоненты на токенах из tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--font-body);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important; /* атрибут hidden должен побеждать display у компонентов */
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-control);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* --- каркас */
+.site-header,
+.page {
+  width: min(100% - 2 * var(--space), 1200px);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 18px;
+}
+
+.logo {
+  font-size: 1.375rem;
+  letter-spacing: 0.01em;
+}
+
+.page {
+  padding-bottom: var(--space-6);
+}
+
+.page:focus {
+  outline: none;
+}
+
+h1 {
+  margin-block: var(--space-3) var(--space);
+  font-size: var(--font-size-h1);
+  line-height: 1.2;
+}
+
+/* --- кнопки */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: var(--space-2) var(--space);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.button--accent {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--font-size-sm);
+}
+
+.button--accent:hover {
+  background: var(--accent-hover);
+}
+
+.button--ghost {
+  border-color: var(--border);
+}
+
+.button--ghost:hover {
+  background: var(--bg);
+}
+
+.button--danger {
+  justify-self: start;
+  min-height: 32px;
+  padding: var(--space-1) 0;
+  color: var(--danger);
+  font-size: var(--font-size-sm);
+}
+
+.button--danger:hover {
+  text-decoration: underline;
+}
+
+.button:disabled,
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* --- поля */
+.control {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+}
+
+.control--button {
+  text-align: start;
+  cursor: pointer;
+}
+
+.control--button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+textarea.control {
+  resize: vertical;
+}
+
+.control[aria-invalid='true'] {
+  border: 2px solid var(--danger);
+}
+
+/* --- статистика */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-2) var(--space);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+
+.stat__label {
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.stat__value {
+  font-size: var(--font-size-stat);
+  line-height: 1.2;
+}
+
+/* --- панель поиска */
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) minmax(0, 3.6fr);
+  gap: var(--space);
+  margin-block: var(--space-6) var(--space);
+}
+
+/* --- сообщения */
+.notice {
+  margin-bottom: var(--space);
+  padding: var(--space-3) var(--space);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.notice--warning {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.state-message {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space);
+}
+
+.state-message:not(:has(:not([hidden]))) {
+  margin-bottom: 0;
+}
+
+.state-message__text {
+  color: var(--text-muted);
+}
+
+/* --- карточки */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space);
+}
+
+.project {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space);
+  padding-bottom: var(--space-2);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.project__title {
+  font-size: var(--font-size-lg);
+  line-height: 1.3;
+}
+
+.project__description {
+  margin-bottom: var(--space-1);
+  font-size: 0.9375rem;
+}
+
+.project__status .control {
+  min-height: 36px;
+  padding-block: var(--space-1);
+}
+
+.project__progress {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+progress {
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--progress-track);
+  accent-color: var(--progress-bar);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--progress-track);
+}
+
+progress::-webkit-progress-value {
+  background: var(--progress-bar);
+  border-radius: 999px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--progress-bar);
+  border-radius: 999px;
+}
+
+/* --- диалог */
+.dialog {
+  width: min(480px, 100% - 2 * var(--space));
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.dialog::backdrop {
+  background: rgb(10 20 30 / 0.55);
+}
+
+.dialog__form {
+  display: grid;
+  gap: var(--space);
+  padding: var(--space-5);
+}
+
+.dialog__form h2 {
+  font-size: var(--font-size-lg);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field__hint {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.field__error {
+  min-height: 1.5em;
+  color: var(--danger);
+  font-size: var(--font-size-sm);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: flex-end;
+}
+
+/* --- адаптивность: планшет и телефон */
+@media (max-width: 760px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .stats {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 360px) {
+  .stat {
+    padding-inline: var(--space-2);
+  }
+
+  .stat__value {
+    font-size: var(--font-size-lg);
+  }
+
+  .dialog__actions .button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}

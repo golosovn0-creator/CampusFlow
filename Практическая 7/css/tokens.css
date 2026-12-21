@@ -1,3 +1,101 @@
-:root { color-scheme: light; --bg:#f4f6f8; --surface:#fff; --text:#172b40; --border:#cbd5df; --accent:#315c70; --on-accent:#fff; --space:16px; --radius:12px; }
-:root[data-theme="dark"] {color-scheme:dark; --bg:#14202d; --surface:#233447; --text:#f1f5f9; --border:#64748b; --accent:#9ec8de; --on-accent:#14202d;}
-/* TODO: adapt tokens from previous practice. */
+/* Дизайн-токены Project Hub: примитивы → семантические роли → компонентные токены
+   (подход из практической работы № 5). Цвета есть только в этом файле. */
+:root {
+  /* примитивы */
+  --base-slate-50: #f4f6f8;
+  --base-slate-200: #dbe2e9;
+  --base-slate-300: #cbd5df;
+  --base-slate-600: #4f6273;
+  --base-slate-900: #172b40;
+  --base-teal-700: #315c70;
+  --base-teal-800: #254a5b;
+  --base-red-700: #a12735;
+  --base-amber-800: #7a4a00;
+  --base-white: #fff;
+  --base-night-950: #14202d;
+  --base-night-850: #233447;
+  --base-night-700: #64748b;
+  --base-mist-50: #f1f5f9;
+  --base-mist-300: #b9c6d3;
+  --base-teal-200: #9ec8de;
+  --base-teal-100: #c3dfee;
+  --base-red-200: #ffb3bc;
+  --base-amber-200: #ffd08a;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 12px;
+  --radius-control: 8px;
+  --font-body: 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-xs: 0.8125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-stat: 1.5rem;
+  --font-size-h1: clamp(1.75rem, 1.4rem + 1.2vw, 2rem);
+
+  /* семантические роли: светлая тема */
+  color-scheme: light;
+  --bg: var(--base-slate-50);
+  --surface: var(--base-white);
+  --text: var(--base-slate-900);
+  --text-muted: var(--base-slate-600);
+  --border: var(--base-slate-300);
+  --track: var(--base-slate-200);
+  --accent: var(--base-teal-700);
+  --accent-hover: var(--base-teal-800);
+  --on-accent: var(--base-white);
+  --danger: var(--base-red-700);
+  --warning: var(--base-amber-800);
+  --warning-bg: #fff4e0;
+  --focus: var(--base-teal-700);
+
+  /* компонентные токены */
+  --control-height: 46px;
+  --control-bg: var(--surface);
+  --control-border: var(--border);
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --progress-bar: var(--accent);
+  --progress-track: var(--track);
+}
+
+/* Ручной выбор тёмной темы и тёмная тема ОС (пока выбор не сделан). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--base-night-950);
+  --surface: var(--base-night-850);
+  --text: var(--base-mist-50);
+  --text-muted: var(--base-mist-300);
+  --border: var(--base-night-700);
+  --track: #3a4d63;
+  --accent: var(--base-teal-200);
+  --accent-hover: var(--base-teal-100);
+  --on-accent: var(--base-night-950);
+  --danger: var(--base-red-200);
+  --warning: var(--base-amber-200);
+  --warning-bg: #3d2f15;
+  --focus: var(--base-teal-200);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: var(--base-night-950);
+    --surface: var(--base-night-850);
+    --text: var(--base-mist-50);
+    --text-muted: var(--base-mist-300);
+    --border: var(--base-night-700);
+    --track: #3a4d63;
+    --accent: var(--base-teal-200);
+    --accent-hover: var(--base-teal-100);
+    --on-accent: var(--base-night-950);
+    --danger: var(--base-red-200);
+    --warning: var(--base-amber-200);
+    --warning-bg: #3d2f15;
+    --focus: var(--base-teal-200);
+  }
+}
