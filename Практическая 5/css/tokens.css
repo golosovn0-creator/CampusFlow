@@ -8,6 +8,20 @@
   --base-slate-600: #546376;
   --base-white: #fff;
 
+  /* Примитивы тёмной палитры (используются только семантическими ролями тёмной темы). */
+  --base-night-950: #101923;
+  --base-night-900: #192536;
+  --base-night-850: #1f2e43;
+  --base-night-800: #26374f;
+  --base-night-700: #2f4260;
+  --base-mist-100: #eef4fa;
+  --base-mist-300: #b6c4d3;
+  --base-mist-400: #a1b2c4;
+  --base-blue-300: #8fb8ff;
+  --base-blue-500: #2563b8;
+  --base-blue-450: #3572c6;
+  --base-blue-550: #1d55a3;
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -47,7 +61,14 @@
   --color-link: var(--base-blue-700);
   --color-primary-hover: var(--base-blue-800);
   --color-primary-active: var(--base-blue-900);
+  --color-primary-soft: #e8f0fb;
+  --color-primary-disabled: #8fb0d8;
   --color-on-primary: var(--base-white);
+  --color-on-disabled: var(--base-white);
+  --color-surface-hover: #e3eaf3;
+  --color-surface-active: #d5dfeb;
+  --color-control-bg: var(--color-surface);
+  --color-control-disabled-bg: var(--color-surface-subtle);
   --color-focus-ring: #174a94;
   --color-info: #155e8a;
   --color-info-bg: #eaf6ff;
@@ -62,6 +83,30 @@
   /* 3. Токены компонентов — связывают семантику с элементами. */
   --button-bg-primary: var(--color-primary);
   --button-text-primary: var(--color-on-primary);
+  --button-bg-primary-hover: var(--color-primary-hover);
+  --button-bg-primary-active: var(--color-primary-active);
+  --button-bg-secondary: var(--color-surface-subtle);
+  --button-bg-secondary-hover: var(--color-surface-hover);
+  --button-bg-secondary-active: var(--color-surface-active);
+  --button-text-secondary: var(--color-text);
+  --button-border-secondary: var(--color-border-control);
+  --button-text-ghost: var(--color-link);
+  --button-bg-ghost-hover: var(--color-primary-soft);
+  --button-bg-disabled: var(--color-primary-disabled);
+  --button-text-disabled: var(--color-on-disabled);
+  --button-radius: var(--radius-sm);
+  --button-font-weight: var(--font-weight-medium);
+  --control-bg: var(--color-control-bg);
+  --control-text: var(--color-text);
+  --control-border: var(--color-border-control);
+  --control-border-focus: var(--color-primary);
+  --control-placeholder: var(--color-text-muted);
+  --control-bg-disabled: var(--color-control-disabled-bg);
+  --control-radius: var(--radius-sm);
+  --control-border-width: 1px;
+  --control-border-width-invalid: 2px;
+  --alert-radius: var(--radius-md);
+  --alert-symbol-size: 1.5rem;
   --button-height: 2.75rem;
   --control-height: 2.75rem;
   --control-padding-inline: var(--space-4);
@@ -79,10 +124,90 @@
  * достаточно color-scheme: light (если он уже есть у :root).
  */
 
-/* TODO: SYSTEM_DARK */
+/* Тёмная тема по настройке ОС: действует, только пока пользователь не выбрал тему вручную. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-page: var(--base-night-950);
+    --color-surface: var(--base-night-900);
+    --color-surface-subtle: var(--base-night-850);
+    --color-surface-hover: var(--base-night-800);
+    --color-surface-active: var(--base-night-700);
+    --color-text: var(--base-mist-100);
+    --color-text-muted: var(--base-mist-300);
+    --color-border: #2c3d55;
+    --color-border-control: var(--base-mist-400);
+    --color-primary: var(--base-blue-500);
+    --color-primary-hover: var(--base-blue-450);
+    --color-primary-active: var(--base-blue-550);
+    --color-primary-soft: #1f3354;
+    --color-primary-disabled: #233a5c;
+    --color-on-primary: var(--base-white);
+    --color-on-disabled: #8d9db0;
+    --color-link: var(--base-blue-300);
+    --color-focus-ring: var(--base-blue-300);
+    --color-control-bg: var(--base-night-900);
+    --color-control-disabled-bg: var(--base-night-850);
+    --color-info: #9fd3f7;
+    --color-info-bg: #16304a;
+    --color-success: #a6e9c0;
+    --color-success-bg: #173a2a;
+    --color-error: #ffb3bc;
+    --color-error-bg: #43222b;
+    --color-warning: #ffd08a;
+    --color-warning-bg: #3d2f15;
+    --shadow-surface: 0 10px 35px rgba(0, 0, 0, 0.28);
+    color-scheme: dark;
+  }
+}
 
-/* TODO: MANUAL_DARK */
+/* Тёмная тема, выбранная вручную. Те же значения, что выше: ручной выбор не зависит от ОС. */
+:root[data-theme="dark"] {
+  --color-page: var(--base-night-950);
+  --color-surface: var(--base-night-900);
+  --color-surface-subtle: var(--base-night-850);
+  --color-surface-hover: var(--base-night-800);
+  --color-surface-active: var(--base-night-700);
+  --color-text: var(--base-mist-100);
+  --color-text-muted: var(--base-mist-300);
+  --color-border: #2c3d55;
+  --color-border-control: var(--base-mist-400);
+  --color-primary: var(--base-blue-500);
+  --color-primary-hover: var(--base-blue-450);
+  --color-primary-active: var(--base-blue-550);
+  --color-primary-soft: #1f3354;
+  --color-primary-disabled: #233a5c;
+  --color-on-primary: var(--base-white);
+  --color-on-disabled: #8d9db0;
+  --color-link: var(--base-blue-300);
+  --color-focus-ring: var(--base-blue-300);
+  --color-control-bg: var(--base-night-900);
+  --color-control-disabled-bg: var(--base-night-850);
+  --color-info: #9fd3f7;
+  --color-info-bg: #16304a;
+  --color-success: #a6e9c0;
+  --color-success-bg: #173a2a;
+  --color-error: #ffb3bc;
+  --color-error-bg: #43222b;
+  --color-warning: #ffd08a;
+  --color-warning-bg: #3d2f15;
+  --shadow-surface: 0 10px 35px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
 
-/* САМОСТОЯТЕЛЬНАЯ РАБОТА:
- * :root[data-density="compact"] { --button-height: ...; ... }
- */
+/* Ручной выбор светлой темы: значения по умолчанию из :root, ОС не влияет. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* САМОСТОЯТЕЛЬНАЯ РАБОТА: компактная плотность для операторов.
+ * Меняются только компонентные токены размеров; цвета и тема не затрагиваются,
+ * поэтому плотность и тема комбинируются независимо (4 сочетания). */
+:root[data-density="compact"] {
+  --button-height: 2.25rem;
+  --control-height: 2.25rem;
+  --button-padding-inline: var(--space-4);
+  --control-padding-inline: var(--space-3);
+  --component-gap: var(--space-2);
+  --alert-padding: var(--space-3);
+  --alert-symbol-size: 1.25rem;
+}
