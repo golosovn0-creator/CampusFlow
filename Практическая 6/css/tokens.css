@@ -29,6 +29,8 @@
   --color-warning-bg: #fff5dd;
   --color-info: #1b6094;
   --color-info-bg: #edf6ff;
+  --color-paused: #5b4a8b;
+  --color-paused-bg: #f1edfb;
   --color-disabled-bg: #c7cee0;
   --color-disabled-ink: #4b566c;
   --color-switch-off: #6c778a;
@@ -75,6 +77,8 @@
   --color-warning-bg: #574223;
   --color-info: #a9d8ff;
   --color-info-bg: #193d5c;
+  --color-paused: #cdbdff;
+  --color-paused-bg: #352a55;
   --color-disabled-bg: #2f3b55;
   --color-disabled-ink: #a7b3c8;
   --color-switch-off: #8391aa;

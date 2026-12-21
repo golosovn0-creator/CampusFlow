@@ -112,6 +112,7 @@
 .ui-tag--success { --_bg: var(--color-success-bg); --_ink: var(--color-success); --_border: transparent; }
 .ui-tag--warning { --_bg: var(--color-warning-bg); --_ink: var(--color-warning); --_border: transparent; }
 .ui-tag--danger { --_bg: var(--color-danger-bg); --_ink: var(--color-danger); --_border: transparent; }
+.ui-tag--paused { --_bg: var(--color-paused-bg); --_ink: var(--color-paused); --_border: transparent; }
 
 /* ---------- 5. Alert ---------- */
 .ui-alert {
@@ -135,6 +136,7 @@
 .ui-alert--success { --_ink: var(--color-success); --_bg: var(--color-success-bg); }
 .ui-alert--warning { --_ink: var(--color-warning); --_bg: var(--color-warning-bg); }
 .ui-alert--danger { --_ink: var(--color-danger); --_bg: var(--color-danger-bg); }
+.ui-alert--paused { --_ink: var(--color-paused); --_bg: var(--color-paused-bg); }
 .alerts-stack { display: grid; gap: .7rem; margin-bottom: 1.1rem; }
 .ui-alert__dismiss {
   flex: none;

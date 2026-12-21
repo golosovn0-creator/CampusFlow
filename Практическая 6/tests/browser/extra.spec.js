@@ -70,3 +70,22 @@ test('reduced motion removes hover movement', async ({ page }) => {
   await button.hover();
   expect(await button.evaluate((el) => getComputedStyle(el).transform)).toBe('none');
 });
+
+// Конверт A (стресс-тест): статус «Приостановлено» для двух семейств без глобального .is-paused.
+test('paused tag and paused alert share one semantic color but stay independent', async ({ page }) => {
+  await page.goto('/');
+  const style = (sel, prop) => page.locator(sel).evaluate((el, p) => getComputedStyle(el)[p], prop);
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await page.locator('#theme-toggle').click();
+    const tagInk = await style('#tags .ui-tag--paused', 'color');
+    const alertInk = await style('.ui-alert--paused', 'color');
+    expect(tagInk, `единый цвет роли paused в теме ${theme}`).toBe(alertInk);
+    for (const sel of ['#tags .ui-tag--paused', '.ui-alert--paused .ui-alert__text']) {
+      expect(await page.evaluate(contrastOf(sel), sel)).toBeGreaterThanOrEqual(4.5);
+    }
+    // Соседи не изменились: danger-метка и уведомления стека сохраняют свои роли.
+    expect(await style('#tags .ui-tag--danger', 'color')).not.toBe(tagInk);
+    expect(await page.locator('.alerts-stack > .ui-alert').count()).toBe(4);
+  }
+  expect(await page.locator('[class*="is-paused"]').count()).toBe(0);
+});

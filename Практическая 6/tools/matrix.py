@@ -512,7 +512,7 @@ def main():
         browser.close()
     path = HERE / "reports" / "MATRIX_TEMPLATE.csv"
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter=";")
+        w = csv.writer(f, delimiter=";", lineterminator="\n")
         w.writerow(["Компонент", "Вариант", "Состояние", "Тема", "Ширина_px", "Ожидаемое поведение", "Факт_до", "Факт_после", "Статус_OK_FAIL", "Доказательство"])
         for i, ((comp, var, st, theme, width, exp, _fn), (fb, okb), (fa, oka)) in enumerate(zip(S, before, after), 1):
             before_txt = f"{'FAIL' if okb is False else 'OK'}: {fb}" if okb is not None else fb
