@@ -1,0 +1,299 @@
+{
+  "widths": {
+    "320": {
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "height": 5612,
+      "container": [14, 292],
+      "columns": 1,
+      "rows": 8,
+      "cardWidth": 292,
+      "cardHeights": [424.3],
+      "filtersSide": "над каталогом",
+      "featureColumns": 1,
+      "h1": "36px",
+      "navVisible": 1,
+      "overflow": [],
+      "mockup": {
+        "columns": 1,
+        "cardWidth": 292,
+        "height": 5596
+      },
+      "anchors": {
+        "Шапка (логотип)": [21, 20],
+        "Надзаголовок hero": [106, 106],
+        "Первая обложка": [1046, 1046],
+        "Блок feature, верх": [4654, 4657],
+        "Блок feature, высота": [804, 806],
+        "Подвал (текст)": [5524, 5537],
+        "Высота страницы": [5596, 5612]
+      }
+    },
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "height": 5713,
+      "container": [14, 347],
+      "columns": 1,
+      "rows": 8,
+      "cardWidth": 347,
+      "cardHeights": [455.2],
+      "filtersSide": "над каталогом",
+      "featureColumns": 1,
+      "h1": "36px",
+      "navVisible": 1,
+      "overflow": [],
+      "mockup": {
+        "columns": 1,
+        "cardWidth": 347,
+        "height": 5709
+      },
+      "anchors": {
+        "Шапка (логотип)": [21, 20],
+        "Надзаголовок hero": [106, 106],
+        "Первая обложка": [1046, 1046],
+        "Блок feature, верх": [4901, 4905],
+        "Блок feature, высота": [685, 686],
+        "Подвал (текст)": [5660, 5665],
+        "Высота страницы": [5709, 5713]
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "height": 3669,
+      "container": [20, 728],
+      "columns": 2,
+      "rows": 4,
+      "cardWidth": 355,
+      "cardHeights": [477.7],
+      "filtersSide": "над каталогом",
+      "featureColumns": 1,
+      "h1": "36px",
+      "navVisible": 3,
+      "overflow": [],
+      "mockup": {
+        "columns": 2,
+        "cardWidth": 355,
+        "height": 3663
+      },
+      "anchors": {
+        "Шапка (логотип)": [28, 30],
+        "Надзаголовок hero": [127, 126],
+        "Первая обложка": [720, 720],
+        "Блок feature, верх": [2799, 2803],
+        "Блок feature, высота": [703, 703],
+        "Подвал (текст)": [3615, 3620],
+        "Высота страницы": [3663, 3669]
+      }
+    },
+    "1024": {
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "height": 3045,
+      "container": [36, 952],
+      "columns": 2,
+      "rows": 4,
+      "cardWidth": 330.5,
+      "cardHeights": [463.9],
+      "filtersSide": "слева",
+      "featureColumns": 2,
+      "h1": "38.984px",
+      "navVisible": 3,
+      "overflow": [],
+      "mockup": {
+        "columns": 2,
+        "cardWidth": 331,
+        "height": 3041
+      },
+      "anchors": {
+        "Шапка (логотип)": [28, 30],
+        "Надзаголовок hero": [147, 146],
+        "Первая обложка": [476, 474],
+        "Блок feature, верх": [2500, 2502],
+        "Блок feature, высота": [380, 380],
+        "Подвал (текст)": [2993, 2996],
+        "Высота страницы": [3041, 3045]
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "height": 2661,
+      "container": [36, 1368],
+      "columns": 3,
+      "rows": 3,
+      "cardWidth": 353,
+      "cardHeights": [476.6],
+      "filtersSide": "слева",
+      "featureColumns": 2,
+      "h1": "56px",
+      "navVisible": 3,
+      "overflow": [],
+      "mockup": {
+        "columns": 3,
+        "cardWidth": 353,
+        "height": 2656
+      },
+      "anchors": {
+        "Шапка (логотип)": [28, 30],
+        "Надзаголовок hero": [147, 146],
+        "Первая обложка": [514, 514],
+        "Блок feature, верх": [2096, 2098],
+        "Блок feature, высота": [399, 400],
+        "Подвал (текст)": [2608, 2612],
+        "Высота страницы": [2656, 2661]
+      }
+    },
+    "1920": {
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "height": 2679,
+      "container": [260, 1400],
+      "columns": 3,
+      "rows": 3,
+      "cardWidth": 363.7,
+      "cardHeights": [482.6],
+      "filtersSide": "слева",
+      "featureColumns": 2,
+      "h1": "56px",
+      "navVisible": 3,
+      "overflow": [],
+      "mockup": {
+        "columns": 3,
+        "cardWidth": 364,
+        "height": 2675
+      },
+      "anchors": {
+        "Шапка (логотип)": [28, 30],
+        "Надзаголовок hero": [147, 146],
+        "Первая обложка": [515, 514],
+        "Блок feature, верх": [2115, 2116],
+        "Блок feature, высота": [399, 400],
+        "Подвал (текст)": [2627, 2630],
+        "Высота страницы": [2675, 2679]
+      }
+    }
+  },
+  "stress": {
+    "title@1440": {
+      "title": "заголовки > 70 символов",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "columns": 3,
+      "rowHeights": [522, 522, 522],
+      "overflow": []
+    },
+    "desc@1024": {
+      "title": "описание 500 символов",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "columns": 2,
+      "rowHeights": [626, 626, 464],
+      "overflow": []
+    },
+    "url@375": {
+      "title": "заголовок-URL без пробелов",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "columns": 1,
+      "rowHeights": [455, 455, 455],
+      "overflow": []
+    },
+    "button@320": {
+      "title": "длинные надписи кнопок",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "columns": 1,
+      "rowHeights": [424, 440, 424],
+      "overflow": []
+    },
+    "all@320": {
+      "title": "всё сразу",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "columns": 1,
+      "rowHeights": [730, 440, 492],
+      "overflow": []
+    },
+    "all@768": {
+      "title": "всё сразу",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "columns": 2,
+      "rowHeights": [667, 667, 523],
+      "overflow": []
+    }
+  },
+  "feature": {
+    "450": 1,
+    "850": 2
+  },
+  "grid": {
+    "auto-fit": {
+      "cardWidth": 1095,
+      "tracks": "1095px 0px 0px"
+    },
+    "auto-fill": {
+      "cardWidth": 353,
+      "tracks": "353px 353px 353px"
+    }
+  },
+  "focus": {
+    "order": [
+      "skip-link | К содержимому",
+      "brand | ◈study/projects",
+      "nav-active | Каталог",
+      "A | О проекте",
+      "A | Контакты",
+      "INPUT | all",
+      "INPUT | web",
+      "INPUT | ui",
+      "INPUT | analytics",
+      "INPUT | basic",
+      "INPUT | middle",
+      "INPUT | hard",
+      "reset | Сбросить фильтры",
+      "SELECT | По названию\n                По",
+      "card-link | Подробнее ↗"
+    ],
+    "outline": "solid 3px"
+  },
+  "zoom200": {
+    "scrollWidth": 720,
+    "clientWidth": 720,
+    "height": 3617,
+    "container": [17, 686],
+    "columns": 2,
+    "rows": 4,
+    "cardWidth": 334,
+    "cardHeights": [465.9],
+    "filtersSide": "над каталогом",
+    "featureColumns": 1,
+    "h1": "36px",
+    "navVisible": 3,
+    "overflow": []
+  },
+  "before": {
+    "defect-320-overflow-before.png": {
+      "scrollWidth": 340,
+      "columns": 1,
+      "featureColumns": 1
+    },
+    "defect-1440-card-min-250-before.png": {
+      "scrollWidth": 1440,
+      "columns": 4,
+      "featureColumns": 2
+    },
+    "defect-768-container-600-before.png": {
+      "scrollWidth": 768,
+      "columns": 2,
+      "featureColumns": 2
+    },
+    "defect-375-sidebar-title-before.png": {
+      "scrollWidth": 375,
+      "columns": 1,
+      "featureColumns": 1
+    }
+  }
+}
