@@ -1,3 +1,6 @@
 dist
 node_modules
 package-lock.json
+
+# Практическая работа №2 — отдельный проект без сборки и Prettier
+Практическая 2
