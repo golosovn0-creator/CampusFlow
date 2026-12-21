@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Мои обращения — Help Desk</title>
+  <script src="assets/js/filters.js" defer></script>
 </head>
 <body>
   <a href="#main-content">Перейти к основному содержимому</a>
@@ -23,28 +24,40 @@
     <section aria-labelledby="open-tickets-heading">
       <h2 id="open-tickets-heading">Открытые обращения</h2>
 
-      <article>
+      <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">Показать фильтры</button>
+      <div id="filters" hidden>
+        <label for="status-filter">Статус</label>
+        <select id="status-filter">
+          <option value="all">Все</option>
+          <option value="new">Новые</option>
+          <option value="progress">В работе</option>
+          <option value="waiting">Ожидают ответа</option>
+        </select>
+      </div>
+      <p id="filter-result" role="status"></p>
+
+      <article data-status="progress">
         <h3>Не открывается личный кабинет</h3>
         <p><strong>Статус:</strong> В работе</p>
         <p>После входа отображается пустая страница.</p>
         <a href="ticket-101.html">Открыть обращение №101</a>
       </article>
 
-      <article>
+      <article data-status="new">
         <h3>Не приходит письмо для сброса пароля</h3>
         <p><strong>Статус:</strong> Новое</p>
         <p>Запрос на сброс пароля отправлен трижды, письмо так и не пришло.</p>
         <a href="ticket-102.html">Открыть обращение №102</a>
       </article>
 
-      <article>
+      <article data-status="waiting">
         <h3>Ошибка при установке офисного пакета</h3>
         <p><strong>Статус:</strong> Ожидает ответа пользователя</p>
         <p>Установщик завершается с кодом 1603 на этапе копирования файлов.</p>
         <a href="ticket-103.html">Открыть обращение №103</a>
       </article>
 
-      <article>
+      <article data-status="new">
         <h3>Принтер в аудитории 214 печатает пустые листы</h3>
         <p><strong>Статус:</strong> Новое</p>
         <p>Задание уходит в очередь, но листы выходят без изображения.</p>
