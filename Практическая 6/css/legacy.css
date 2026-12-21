@@ -1,9 +1,20 @@
-/* VENDOR STYLESHEET — inherited from a contractor; cannot be deleted. */
-button { border-radius: 0; }
-#workbench .ui-button { background: #2939a8; padding: .45rem .65rem; }
-#workbench .ui-button.is-danger { background: #a41e24 !important; }
-.is-danger { color: #fff; }
-.ui-card p { font-size: .69rem; }
-input { outline: none; }
+/* VENDOR STYLESHEET — inherited from a contractor; cannot be deleted.
+ *
+ * Изоляция (ADR-001):
+ *  1. Файл подключён в самый ранний содержательный слой: @import url('./legacy.css') layer(legacy).
+ *     Любое обычное объявление библиотеки (tokens…utilities) теперь сильнее любого правила подрядчика.
+ *  2. Все объявления подрядчика сохранены, но область ограничена корнем его виджета .legacy-widget:
+ *     раньше селекторы #workbench .ui-button, .ui-card p, button {}, input {} и .is-danger
+ *     били по компонентам Atlas UI и по всем элементам страницы.
+ *  3. Флаг important удалён: важное объявление в самом раннем слое побеждает ВСЕ обычные объявления
+ *     и важные объявления более поздних слоёв (для важных объявлений порядок слоёв обратный).
+ *     Внутри виджета .is-danger не используется, поэтому поведение виджета не меняется.
+ */
+.legacy-widget button { border-radius: 0; }
+.legacy-widget .ui-button { background: #2939a8; padding: .45rem .65rem; }
+.legacy-widget .ui-button.is-danger { background: #a41e24; }
+.legacy-widget .is-danger { color: #fff; }
+.legacy-widget .ui-card p { font-size: .69rem; }
+.legacy-widget input { outline: none; }
 .legacy-widget { font-family: Georgia, serif; border: 2px dashed #8492ac; }
 .legacy-action { border: 0; background: #243b6b; color: white; padding: .55rem .9rem; font: inherit; }
