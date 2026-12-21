@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Самостоятельная валидация — Help Desk</title>
+</head>
+<body>
+  <a href="#main-content">Перейти к основному содержимому</a>
+  <header>
+    <p><strong>Help Desk</strong></p>
+  </header>
+  <nav aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Обращения</a></li>
+      <li><a href="create-ticket.html" aria-current="page">Создать обращение</a></li>
+    </ul>
+  </nav>
+  <main id="main-content">
+    <nav aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="index.html">Обращения</a></li>
+        <li><a href="create-ticket.html" aria-current="page">Создать обращение</a></li>
+      </ol>
+    </nav>
+
+    <h1>Создать обращение</h1>
+    <p>Все поля обязательны, кроме поля «Телефон или ник в мессенджере».</p>
+
+    <form action="#" method="post">
+      <div>
+        <label for="customer-name">Имя</label>
+        <input id="customer-name" name="customerName" type="text" autocomplete="name" required>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <fieldset>
+        <legend>Предпочтительный способ связи</legend>
+        <label><input type="radio" name="contactMethod" value="email" checked> Email</label>
+        <label><input type="radio" name="contactMethod" value="phone"> Телефон
+          <input type="radio" name="contactMethod" value="messenger"> Мессенджер</label>
+        <div>
+          <label for="contact-value">Телефон или ник в мессенджере</label>
+          <p id="contact-hint">Заполните, если выбрали телефон или мессенджер. Для связи по email используется адрес выше.</p>
+          <input id="contact-value" name="contactValue" type="text" aria-describedby="contact-hint">
+        </div>
+      </fieldset>
+
+      <div>
+        <label for="title">Тема обращения</label>
+        <p id="title-hint">Коротко: что не работает и где. Например: «Не открывается личный кабинет».</p>
+        <input id="title" name="title" type="text" maxlength="120" aria-describedby="title-hint" required>
+      </div>
+
+      <div>
+        <label for="category">Категория</label>
+        <select id="category" name="category" required>
+          <option value="none">Выберите категорию</option>
+          <option value="access">Доступ</option>
+          <option value="software">Программное обеспечение</option>
+          <option value="hardware">Оборудование</option>
+          <option value="other">Другое</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <label><input type="radio" name="priority" value="normal" checked> Обычный</label>
+        <legend>Приоритет</legend>
+        <label><input type="radio" name="priority" value="high"> Высокий</label>
+      </fieldset>
+
+      <div>
+        <label for="description">Описание проблемы</label>
+        <p id="description-hint">Опишите по шагам: что вы делали, что ожидали увидеть и что произошло. Если на экране был код ошибки, укажите его.</p>
+        <textarea id="description" name="description" rows="7" aria-describedby="description-hint" required></textarea>
+      </div>
+
+      <div>
+        <label>
+          <input type="checkbox" name="consent" required>
+          Подтверждаю корректность введенных данных
+        </label>
+      </div>
+
+      <button type="submit">Отправить обращение</button>
+      <button type="reset">Очистить форму</button>
+    </form>
+  </main>
+  <footer>
+    <p>Учебный проект Help Desk</p>
+  </footer>
+</body>
+</html>
