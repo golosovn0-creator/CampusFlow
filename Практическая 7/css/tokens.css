@@ -1,0 +1,3 @@
+:root { color-scheme: light; --bg:#f4f6f8; --surface:#fff; --text:#172b40; --border:#cbd5df; --accent:#315c70; --on-accent:#fff; --space:16px; --radius:12px; }
+:root[data-theme="dark"] {color-scheme:dark; --bg:#14202d; --surface:#233447; --text:#f1f5f9; --border:#64748b; --accent:#9ec8de; --on-accent:#14202d;}
+/* TODO: adapt tokens from previous practice. */

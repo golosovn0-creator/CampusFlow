@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1",
+    "title": "Корпоративный портал",
+    "description": "Внутренняя система",
+    "status": "in_progress",
+    "progress": 65
+  },
+  {
+    "id": "2",
+    "title": "Мобильное приложение",
+    "description": "Проектирование интерфейса",
+    "status": "new",
+    "progress": 0
+  },
+  {
+    "id": "3",
+    "title": "Аналитическая панель",
+    "description": "Визуализация показателей",
+    "status": "done",
+    "progress": 100
+  },
+  {
+    "id": "4",
+    "title": "Интернет-магазин",
+    "description": "Каталог товаров",
+    "status": "in_progress",
+    "progress": 40
+  },
+  {
+    "id": "5",
+    "title": "Система обучения",
+    "description": "Учебные материалы",
+    "status": "new",
+    "progress": 0
+  },
+  {
+    "id": "6",
+    "title": "Сервис бронирования",
+    "description": "Расписание встреч",
+    "status": "in_progress",
+    "progress": 20
+  },
+  {
+    "id": "7",
+    "title": "База знаний",
+    "description": "Документация команды",
+    "status": "done",
+    "progress": 100
+  },
+  {
+    "id": "8",
+    "title": "Личный кабинет",
+    "description": "Настройки пользователя",
+    "status": "new",
+    "progress": 0
+  }
+]
