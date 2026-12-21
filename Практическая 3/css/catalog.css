@@ -122,13 +122,14 @@
 }
 
 .page-header__lead {
+  line-height: 1.4;
   color: var(--c-muted);
 }
 
 /* ===== Поиск, сортировка, чипы ===== */
 .catalog-controls {
   display: grid;
-  row-gap: var(--space-4);
+  row-gap: var(--space-5);
 }
 
 .toolbar {
@@ -169,6 +170,7 @@
 
 .toolbar__sort {
   flex: 0 0 180px;
+  min-width: 0; /* иначе select растягивается до длины самого длинного option */
 }
 
 .button {
@@ -304,7 +306,9 @@
   min-width: 0; /* разрешает сжатие внутри grid-ячейки */
   height: 100%;
 
-  padding: var(--card-pad) var(--card-pad) 10px;
+  /* Снизу поле меньше: в макете текст «мест» стоит в 10 px от края карточки,
+     а строка 13 px с line-height 1.4 сама добавляет ~2 px сверху и снизу */
+  padding: var(--card-pad) var(--card-pad) 6px;
   background: var(--c-surface);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-xl);
@@ -364,7 +368,7 @@
 }
 
 .event-card__title {
-  margin-block-start: var(--space-1);
+  margin-block-start: 2px;
   font-size: var(--fs-19);
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -444,7 +448,8 @@
   flex-direction: column;
   gap: var(--space-6);
   height: 100%;
-  padding: 21px 21px 17px; /* 22 / 22 / 18 с учётом рамки 1 px */
+  /* поля макета 20 / 22 / 18 минус рамка 1 px */
+  padding: calc(var(--space-5) - 1px) calc(var(--panel-pad) - 1px) calc(var(--card-pad) - 1px);
 }
 
 .filter-panel__title {
@@ -456,6 +461,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+fieldset.filter-panel__group {
+  gap: var(--space-2);
 }
 
 .filter-panel__label {
@@ -481,7 +490,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  min-height: 20px;
+  min-height: 30px; /* шаг строк 38 px, как у чекбоксов в макете; крупнее зона клика */
   font-size: var(--fs-14);
   line-height: 20px;
 }
