@@ -96,6 +96,14 @@ function renderNotices() {
   const warning = $('#warning');
   warning.textContent = state.warning;
   warning.hidden = !state.warning;
+
+  const undo = $('#undo');
+  if (state.lastDeleted && state.phase === 'ready') {
+    $('#undo-text').textContent = `Проект «${state.lastDeleted.project.title}» удалён.`;
+    undo.hidden = false;
+  } else {
+    undo.hidden = true;
+  }
 }
 
 export function render() {

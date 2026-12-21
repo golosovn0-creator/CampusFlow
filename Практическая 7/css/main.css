@@ -139,6 +139,14 @@ h1 {
   text-decoration: underline;
 }
 
+.button--link {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .button:disabled,
 .control:disabled {
   cursor: not-allowed;
@@ -219,6 +227,17 @@ textarea.control {
 .notice--warning {
   color: var(--warning);
   background: var(--warning-bg);
+}
+
+.notice--undo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space);
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 .state-message {

@@ -6,6 +6,7 @@ import {
   addProject,
   changeStatus,
   removeProject,
+  undoLastDelete,
   resetFilters,
 } from './state.js';
 import { readStorage, writeStorage } from './storage.js';
@@ -163,6 +164,15 @@ function bindEvents() {
     persist();
     render();
     focusAfterDelete(index);
+  });
+
+  // Индивидуальный вариант 8: отмена последнего удаления.
+  $('#undo-button').addEventListener('click', () => {
+    const project = undoLastDelete();
+    persist();
+    render();
+    const restored = project && list.querySelector(`[data-action="delete"][data-id="${CSS.escape(project.id)}"]`);
+    (restored ?? addButton).focus();
   });
 
   $('#theme').addEventListener('click', () => {

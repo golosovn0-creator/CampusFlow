@@ -15,6 +15,7 @@ export const state = {
   phase: 'loading', // loading | error | ready
   error: '',
   warning: '',
+  lastDeleted: null, // индивидуальный вариант 8: { project, index } последнего удаления
 };
 
 /** Проверка структуры одного проекта (данные из JSON и localStorage). */
@@ -112,7 +113,18 @@ export function removeProject(id) {
   const index = state.projects.findIndex((p) => p.id === id);
   if (index === -1) return null;
   const [project] = state.projects.splice(index, 1);
-  return { project, index };
+  state.lastDeleted = { project, index };
+  return state.lastDeleted;
+}
+
+/** Индивидуальный вариант 8: вернуть последний удалённый проект на прежнее место. */
+export function undoLastDelete() {
+  const entry = state.lastDeleted;
+  state.lastDeleted = null;
+  if (!entry || state.projects.some((p) => p.id === entry.project.id)) return null;
+  const index = Math.min(entry.index, state.projects.length);
+  state.projects.splice(index, 0, entry.project);
+  return entry.project;
 }
 
 export function resetFilters() {

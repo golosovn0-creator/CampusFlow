@@ -43,6 +43,12 @@
 
       <p id="warning" class="notice notice--warning" role="alert" hidden></p>
 
+      <!-- Индивидуальный вариант 8: отмена последнего удаления -->
+      <div id="undo" class="notice notice--undo" role="status" hidden>
+        <span id="undo-text"></span>
+        <button id="undo-button" class="button button--link" type="button">Отменить удаление</button>
+      </div>
+
       <div class="state-message" aria-live="polite">
         <p id="message" class="state-message__text"></p>
         <button id="retry" class="button button--accent" type="button" hidden>Повторить</button>

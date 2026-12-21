@@ -2,7 +2,8 @@
 
 Запуск из папки проекта:  python tests/e2e.py
 Нужны: pip install playwright  и  playwright install chromium.
-Скрипт сам поднимает http.server, проходит кейсы 01–18 из test-cases.md, снимает скриншоты в screenshots/
+Скрипт сам поднимает http.server, проходит кейсы 01–18 из test-cases.md
+и два теста индивидуального варианта (V1, V2), снимает скриншоты в screenshots/
 и пишет итог в tests/results.md.
 """
 
@@ -243,6 +244,31 @@ def main():
                  f"заголовок «{c.locator('.project__title').inner_text()}», элементов <b> в карточке: {c.locator('b').count()}",
                  c.count() == 1 and c.locator("b").count() == 0 and not page.errors)
 
+        # V1, V2: индивидуальный вариант 8 — отмена последнего удаления
+        page.once("dialog", lambda d: d.accept())
+        card(page, "Аналитическая панель").locator("[data-action=delete]").click()
+        undo_text = page.inner_text("#undo-text")
+        page.screenshot(path=SHOTS / "08-undo-notice.png")
+        page.click("#undo-button")
+        titles = page.locator(".project__title").all_inner_texts()
+        page.reload()
+        page.wait_for_selector("#projects[aria-busy='false']", state="attached")
+        persisted = page.locator(".project__title").all_inner_texts()
+        s.record("V1", "Удалить «Аналитическая панель» и нажать «Отменить удаление»",
+                 "Проект возвращается на прежнее (3-е) место, счётчики 9 / 3 / 2, восстановление сохранено",
+                 f"«{undo_text}»; позиция {titles.index('Аналитическая панель') + 1}, {'/'.join(stats(page))}, после F5 на месте: {persisted[2] == 'Аналитическая панель'}",
+                 titles[2] == "Аналитическая панель" and stats(page) == ("9", "3", "2") and persisted[2] == "Аналитическая панель")
+        page.once("dialog", lambda d: d.accept())
+        card(page, "База знаний").locator("[data-action=delete]").click()
+        page.once("dialog", lambda d: d.accept())
+        card(page, "Личный кабинет").locator("[data-action=delete]").click()
+        page.click("#undo-button")
+        has_kb = card(page, "База знаний").count()
+        has_lk = card(page, "Личный кабинет").count()
+        s.record("V2", "Удалить два проекта подряд и нажать «Отменить»",
+                 "Возвращается только последний удалённый, кнопка отмены скрывается",
+                 f"«Личный кабинет» вернулся: {bool(has_lk)}, «База знаний» вернулась: {bool(has_kb)}, панель отмены видна: {page.is_visible('#undo')}",
+                 has_lk == 1 and has_kb == 0 and not page.is_visible("#undo"))
         ctx.close()
         browser.close()
     server.shutdown()
