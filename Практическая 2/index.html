@@ -12,12 +12,62 @@
   </header>
   <nav aria-label="Основная навигация">
     <ul>
-      <li><a href="index.html">Обращения</a></li>
+      <li><a href="index.html" aria-current="page">Обращения</a></li>
       <li><a href="create-ticket.html">Создать обращение</a></li>
     </ul>
   </nav>
   <main id="main-content">
-    <!-- Уникальное содержимое страницы -->
+    <h1>Мои обращения</h1>
+    <p>Здесь собраны обращения в службу поддержки и их текущие статусы. <a href="create-ticket.html">Создать новое обращение</a></p>
+
+    <section aria-labelledby="open-tickets-heading">
+      <h2 id="open-tickets-heading">Открытые обращения</h2>
+
+      <article>
+        <h3>Не открывается личный кабинет</h3>
+        <p><strong>Статус:</strong> В работе</p>
+        <p>После входа отображается пустая страница.</p>
+        <a href="ticket-101.html">Открыть обращение №101</a>
+      </article>
+
+      <article>
+        <h3>Не приходит письмо для сброса пароля</h3>
+        <p><strong>Статус:</strong> Новое</p>
+        <p>Запрос на сброс пароля отправлен трижды, письмо так и не пришло.</p>
+        <a href="ticket-102.html">Открыть обращение №102</a>
+      </article>
+
+      <article>
+        <h3>Ошибка при установке офисного пакета</h3>
+        <p><strong>Статус:</strong> Ожидает ответа пользователя</p>
+        <p>Установщик завершается с кодом 1603 на этапе копирования файлов.</p>
+        <a href="ticket-103.html">Открыть обращение №103</a>
+      </article>
+
+      <article>
+        <h3>Принтер в аудитории 214 печатает пустые листы</h3>
+        <p><strong>Статус:</strong> Новое</p>
+        <p>Задание уходит в очередь, но листы выходят без изображения.</p>
+        <a href="ticket-104.html">Открыть обращение №104</a>
+      </article>
+    </section>
+
+    <section aria-labelledby="stats-heading">
+      <h2 id="stats-heading">Статистика</h2>
+      <dl>
+        <dt>Открыто обращений</dt>
+        <dd>4</dd>
+        <dt>Решено за месяц</dt>
+        <dd>12</dd>
+        <dt>Среднее время первого ответа</dt>
+        <dd>2 часа</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="help-heading">
+      <h2 id="help-heading">Справка</h2>
+      <p>Перед созданием нового обращения проверьте, нет ли похожего в списке.</p>
+    </section>
   </main>
   <footer>
     <p>Учебный проект Help Desk</p>
