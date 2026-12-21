@@ -159,4 +159,20 @@ test.describe('Отправка на сервер', () => {
     await expect(page.getByRole('button', { name: 'Подтвердить' })).toBeEnabled();
     expect((await readDraft(page)).data).toEqual(data);
   });
+
+  test('422 от сервера: сообщение и возврат на шаг с неверными данными', async ({ page, request }) => {
+    const { weekday } = await fixtureDates(request);
+    await seedDraft(page, { spaceId: 14, date: weekday, startHour: 16, hours: 2, people: 6, serviceIds: [] });
+    // Имитация расхождения правил клиента и сервера: сервер отклоняет данные
+    await page.route('**/api/bookings', (route) =>
+      route.request().method() === 'POST'
+        ? route.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ message: 'Превышена вместимость' }) })
+        : route.continue(),
+    );
+    await page.goto('/booking/14/4');
+    await page.getByRole('button', { name: 'Подтвердить' }).click();
+    await expect(page).toHaveURL(/\/booking\/14\/2$/);
+    await expect(page.locator('#form-error')).toHaveText('Сервер отклонил данные: Превышена вместимость. Исправьте и повторите.');
+    expect((await readDraft(page)).data.people).toBe(6);
+  });
 });
