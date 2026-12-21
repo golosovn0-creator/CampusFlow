@@ -1,6 +1,12 @@
-/* ARCHITECTURE ENTRY POINT. CAUTION: an intentionally unsafe import exists below. */
+/* ARCHITECTURE ENTRY POINT.
+ * Порядок слоёв объявлен один раз и до любых импортов: чем правее слой, тем выше приоритет
+ * его обычных (normal) объявлений, независимо от специфичности селекторов.
+ * Каждый файл подключён в свой слой — в проекте нет ни одного правила вне слоя,
+ * поэтому ни один чужой файл не может «перепрыгнуть» библиотеку только за счёт порядка подключения.
+ */
 @layer reset, legacy, tokens, base, components, states, utilities;
-@import url('./legacy.css'); /* TODO: investigate unlayered precedence */
+@import url('./reset.css') layer(reset);
+@import url('./legacy.css') layer(legacy);
 @import url('./tokens.css') layer(tokens);
 @import url('./base.css') layer(base);
 @import url('./components.css') layer(components);

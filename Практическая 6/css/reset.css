@@ -1,0 +1,8 @@
+/* RESET — самый ранний слой: нормализация браузерных стилей без оформления.
+ * Все селекторы обёрнуты в :where(), специфичность 0 — любой слой выше легко их уточняет. */
+:where(*, *::before, *::after) { box-sizing: border-box; }
+:where(body) { margin: 0; }
+:where(button, input, textarea, select) { font: inherit; }
+:where(h1, h2, h3, p) { margin-block-start: 0; }
+:where(img, svg) { display: block; max-width: 100%; }
+:where([hidden]) { display: none; }

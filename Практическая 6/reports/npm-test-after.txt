@@ -1,0 +1,122 @@
+
+> atlas-ui-css-architecture-rescue@0.6.0 test
+> node --test tests/architecture.test.mjs
+
+TAP version 13
+# Subtest: 01 — порядок слоёв объявлен явно
+ok 1 - 01 — порядок слоёв объявлен явно
+  ---
+  duration_ms: 0.994811
+  type: 'test'
+  ...
+# Subtest: 02 — унаследованные стили импортированы в legacy-слой
+ok 2 - 02 — унаследованные стили импортированы в legacy-слой
+  ---
+  duration_ms: 0.230345
+  type: 'test'
+  ...
+# Subtest: 03 — архитектура не использует !important
+ok 3 - 03 — архитектура не использует !important
+  ---
+  duration_ms: 0.217263
+  type: 'test'
+  ...
+# Subtest: 04 — модальное окно открывается через showModal()
+ok 4 - 04 — модальное окно открывается через showModal()
+  ---
+  duration_ms: 0.18264
+  type: 'test'
+  ...
+# Subtest: 05 — состояния focus-visible описаны для кнопки и переключателя
+ok 5 - 05 — состояния focus-visible описаны для кнопки и переключателя
+  ---
+  duration_ms: 0.145154
+  type: 'test'
+  ...
+# Subtest: 06 — переключатель не скрыт через display:none
+ok 6 - 06 — переключатель не скрыт через display:none
+  ---
+  duration_ms: 0.130575
+  type: 'test'
+  ...
+# Subtest: 07 — визуальные стили компонентов зависят от токенов, не от жёстких hex
+ok 7 - 07 — визуальные стили компонентов зависят от токенов, не от жёстких hex
+  ---
+  duration_ms: 0.949004
+  type: 'test'
+  ...
+# Subtest: 08 — глобальный .is-danger не должен перезаписывать разные компоненты
+ok 8 - 08 — глобальный .is-danger не должен перезаписывать разные компоненты
+  ---
+  duration_ms: 0.152754
+  type: 'test'
+  ...
+# Subtest: 09 — ошибки поля показываются по aria-invalid, не сразу по :invalid
+ok 9 - 09 — ошибки поля показываются по aria-invalid, не сразу по :invalid
+  ---
+  duration_ms: 0.261419
+  type: 'test'
+  ...
+# Subtest: 10 — компонентные CSS не содержат фиксированных мобильных min-width
+ok 10 - 10 — компонентные CSS не содержат фиксированных мобильных min-width
+  ---
+  duration_ms: 0.219951
+  type: 'test'
+  ...
+# Subtest: 11 — кнопка имеет один базовый блок .ui-button
+ok 11 - 11 — кнопка имеет один базовый блок .ui-button
+  ---
+  duration_ms: 0.114157
+  type: 'test'
+  ...
+# Subtest: 12 — предусмотрен режим reduced motion
+ok 12 - 12 — предусмотрен режим reduced motion
+  ---
+  duration_ms: 0.116181
+  type: 'test'
+  ...
+# Subtest: 13 — отсутствует опасный :is со смешанным ID и классом
+ok 13 - 13 — отсутствует опасный :is со смешанным ID и классом
+  ---
+  duration_ms: 0.065057
+  type: 'test'
+  ...
+# Subtest: 14 — нативные disabled атрибуты присутствуют
+ok 14 - 14 — нативные disabled атрибуты присутствуют
+  ---
+  duration_ms: 0.058946
+  type: 'test'
+  ...
+# Subtest: 15 — все семь семейств представлены на стенде
+ok 15 - 15 — все семь семейств представлены на стенде
+  ---
+  duration_ms: 0.24189
+  type: 'test'
+  ...
+# Subtest: 16 — диалог имеет доступное имя
+ok 16 - 16 — диалог имеет доступное имя
+  ---
+  duration_ms: 0.072423
+  type: 'test'
+  ...
+# Subtest: 17 — модификаторы риска не зависят от служебного .is-danger
+ok 17 - 17 — модификаторы риска не зависят от служебного .is-danger
+  ---
+  duration_ms: 0.065189
+  type: 'test'
+  ...
+# Subtest: 18 — провайдерские селекторы не нацелены на библиотеку и глобальные html-элементы
+ok 18 - 18 — провайдерские селекторы не нацелены на библиотеку и глобальные html-элементы
+  ---
+  duration_ms: 0.061804
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.046889

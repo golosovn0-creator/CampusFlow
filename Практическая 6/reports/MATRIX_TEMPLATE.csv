@@ -1,15 +1,58 @@
 Компонент;Вариант;Состояние;Тема;Ширина_px;Ожидаемое поведение;Факт_до;Факт_после;Статус_OK_FAIL;Доказательство
-button;primary;default;light;1440;;;;;
-button;primary;focus-visible;dark;375;;;;;
-button;danger;hover;light;768;;;;;
-button;secondary;disabled;dark;320;;;;;
-field;email;untouched-invalid;light;1440;;;;;
-field;email;invalid-after-blur;dark;375;;;;;
-card;featured;long-text;light;320;;;;;
-card;default;nested-alert;dark;375;;;;;
-tag;danger;static;light;375;;;;;
-alert;warning;dark-contrast;dark;375;;;;;
-switch;enabled;keyboard-space;light;375;;;;;
-switch;disabled;tab-skip;dark;375;;;;;
-dialog;open;modal-focus;light;1024;;;;;
-dialog;closed;escape-focus-return;dark;375;;;;;
+button;primary;default;light;1440;Фон = --color-accent (rgb(54, 89, 217)), правило слоя components;FAIL: rgb(41, 57, 168);rgb(54, 89, 217);OK;"tools/matrix.py сценарий M-01; Playwright/Chromium"
+button;primary;focus-visible;dark;375;Tab даёт видимую обводку 3 px цвета --color-focus;FAIL: none 3px;solid 3px;OK;"tools/matrix.py сценарий M-02; Playwright/Chromium"
+button;danger;hover;light;768;Hover: фон --color-danger-strong-hover (rgb(151, 29, 42)), не vendor;FAIL: rgb(164, 30, 36);rgb(151, 29, 42);OK;"tools/matrix.py сценарий M-03; Playwright/Chromium"
+button;secondary;disabled;dark;320;Нативный disabled, cursor not-allowed, текст читается (контраст ≥ 4.5);FAIL: на стенде нет disabled-кнопки secondary;cursor not-allowed, контраст 5.29:1;OK;"tools/matrix.py сценарий M-04; Playwright/Chromium"
+field;email;untouched-invalid;light;1440;До взаимодействия нет ошибочного вида: граница нейтральная, aria-invalid нет;FAIL: граница rgb(180, 35, 54), aria-invalid=None;граница rgb(122, 134, 157), aria-invalid=None;OK;"tools/matrix.py сценарий M-05; Playwright/Chromium"
+field;email;invalid-after-blur;dark;375;После blur: aria-invalid=true, граница --color-danger, текст ошибки связан;FAIL: aria-invalid=true, граница rgb(180, 35, 54), describedby='email-hint', ошибка «»;aria-invalid=true, граница rgb(255, 157, 171), describedby='email-hint email-error', ошибка «Введите корпоративную почту.»;OK;"tools/matrix.py сценарий M-06; Playwright/Chromium"
+card;featured;long-text;light;320;Длинный заголовок переносится, нет горизонтального скролла;FAIL: scrollWidth 380/320, правый край карточки 380;scrollWidth 320/320, правый край карточки 292;OK;"tools/matrix.py сценарий M-07; Playwright/Chromium"
+card;default;nested-alert;dark;375;Текст вложенного alert 0.83rem (13.28 px) и цвета alert, не наследует стили карточки;FAIL: font-size 11.04px;font-size 13.28px;OK;"tools/matrix.py сценарий M-08; Playwright/Chromium"
+tag;danger;static;light;375;Фон --color-danger-bg (rgb(255, 240, 242)), курсор default — метка не похожа на кнопку;FAIL: фон rgb(193, 34, 54), cursor auto;фон rgb(255, 240, 242), cursor default;OK;"tools/matrix.py сценарий M-09; Playwright/Chromium"
+alert;warning;dark-contrast;dark;375;Текст предупреждения на фоне ≥ 4.5:1 в тёмной теме;FAIL: контраст 1.87:1;контраст 7.44:1;OK;"tools/matrix.py сценарий M-10; Playwright/Chromium"
+switch;enabled;keyboard-space;light;375;Tab доходит до checkbox, Space включает;FAIL: фокус по Tab: False, checked=False;фокус по Tab: True, checked=True;OK;"tools/matrix.py сценарий M-11; Playwright/Chromium"
+switch;disabled;tab-skip;dark;375;Заблокированный переключатель пропускается Tab (нативный disabled);"FAIL: switch-locked в порядке Tab: False; соседний переключатель доступен: False";"switch-locked в порядке Tab: False; соседний переключатель доступен: True";OK;"tools/matrix.py сценарий M-12; Playwright/Chromium"
+dialog;open;modal-focus;light;1024;showModal(): :modal = true, фокус внутри окна, фон инертен;FAIL: :modal=False, фокус внутри=True;:modal=True, фокус внутри=True;OK;"tools/matrix.py сценарий M-13; Playwright/Chromium"
+dialog;closed;escape-focus-return;dark;375;Escape закрывает окно, фокус возвращается на кнопку открытия;FAIL: open=True, фокус на #;open=False, фокус на #open-dialog;OK;"tools/matrix.py сценарий M-14; Playwright/Chromium"
+button;primary;theme-switch;dark;1440;В тёмной теме фон берётся из токена тёмной темы (отличается от светлого);FAIL: rgb(41, 57, 168);rgb(144, 166, 255);OK;"tools/matrix.py сценарий M-15; Playwright/Chromium"
+button;danger;default;light;1440;"Фон --color-danger-strong (rgb(180, 35, 54)); vendor-правило с важной пометкой не вмешивается";FAIL: rgb(164, 30, 36);rgb(180, 35, 54);OK;"tools/matrix.py сценарий M-16; Playwright/Chromium"
+button;primary;hover;light;1440;Hover: --color-accent-hover (rgb(35, 68, 190));FAIL: rgb(41, 57, 168);rgb(35, 68, 190);OK;"tools/matrix.py сценарий M-17; Playwright/Chromium"
+button;primary;active;light;1440;Active (нажатие): фон темнее hover — --color-accent-active;FAIL: rgb(41, 57, 168);rgb(27, 55, 156);OK;"tools/matrix.py сценарий M-18; Playwright/Chromium"
+button;sm/md/lg;default;light;1440;Высоты по токенам: sm 34.4, md 44, lg 52 px;FAIL: [35.1, 44, 52];[34.4, 44, 52];OK;"tools/matrix.py сценарий M-19; Playwright/Chromium"
+button;ghost;focus-visible;light;1440;Видимая обводка у ghost-кнопки;FAIL: none 3px;solid 3px;OK;"tools/matrix.py сценарий M-20; Playwright/Chromium"
+button;primary;disabled;light;1440;Нативный disabled: cursor not-allowed, контраст текста ≥ 4.5;FAIL: cursor pointer, контраст 9.35:1;cursor not-allowed, контраст 4.68:1;OK;"tools/matrix.py сценарий M-21; Playwright/Chromium"
+button;secondary;in-card;light;1440;Кнопка в карточке выглядит как вне карточки: фон --color-surface, не #2939a8 подрядчика;FAIL: rgb(41, 57, 168);rgb(255, 255, 255);OK;"tools/matrix.py сценарий M-22; Playwright/Chromium"
+button;primary;mobile-width;light;375;В шапке и hero кнопки не выходят за экран;OK: правые края [184, 365, 365, 365];правые края [183, 365, 365, 365];OK;"tools/matrix.py сценарий M-23; Playwright/Chromium"
+field;name;untouched;light;1440;Обязательное имя до взаимодействия без ошибки;FAIL: фон rgb(255, 240, 242);фон rgb(255, 255, 255);OK;"tools/matrix.py сценарий M-24; Playwright/Chromium"
+field;email;corrected-valid;light;1440;После исправления ошибка снимается: aria-invalid=false, сообщение скрыто;OK: aria-invalid=false, ошибка видна=False, граница rgb(213, 219, 234);aria-invalid=false, ошибка видна=False, граница rgb(27, 120, 80);OK;"tools/matrix.py сценарий M-25; Playwright/Chromium"
+field;form;submit-empty;dark;1440;Submit пустой формы: обе ошибки, фокус на первом неверном поле;FAIL: aria-invalid ['true', 'true'], фокус на #;aria-invalid ['true', 'true'], фокус на #user-name;OK;"tools/matrix.py сценарий M-26; Playwright/Chromium"
+field;email;focus-visible;light;1440;Поле в фокусе с клавиатуры имеет видимую обводку (vendor input{outline:none} не действует);FAIL: none 3px;solid 3px;OK;"tools/matrix.py сценарий M-27; Playwright/Chromium"
+field;all;narrow;light;320;Поля не шире контейнера (нет min-width 20rem);FAIL: максимальный правый край 348;максимальный правый край 292;OK;"tools/matrix.py сценарий M-28; Playwright/Chromium"
+card;default;narrow-grid;dark;320;Карточки в одну колонку, не шире экрана (нет min-width 22rem);FAIL: правый край 380, scrollWidth 380;правый край 292, scrollWidth 320;OK;"tools/matrix.py сценарий M-29; Playwright/Chromium"
+card;nested;own-contract;dark;1440;Вложенная карточка: свой текст 0.82rem (13.12 px), не стили внешней;FAIL: вложенной карточки на стенде нет;font-size 13.12px;OK;"tools/matrix.py сценарий M-30; Playwright/Chromium"
+card;default;text-size;light;1440;Текст карточки 0.82rem (13.12 px) — vendor .ui-card p (0.69rem) не действует;FAIL: font-size 11.04px;font-size 13.12px;OK;"tools/matrix.py сценарий M-31; Playwright/Chromium"
+card;grid;wide;light;1920;Сетка карточек — 2 колонки, без переполнения;OK: колонок 2, scrollWidth 1920/1920;колонок 2, scrollWidth 1920/1920;OK;"tools/matrix.py сценарий M-32; Playwright/Chromium"
+tag;neutral;hover;light;1440;Наведение не меняет метку (нет ложной интерактивности);FAIL: filter brightness(0.94), cursor pointer;filter none, cursor default;OK;"tools/matrix.py сценарий M-33; Playwright/Chromium"
+tag;success;padding-in-workbench;light;1440;Горизонтальный отступ 0.65rem (10.4 px), а не 1rem из :is(.ui-card, #workbench);FAIL: 16px;10.4px;OK;"tools/matrix.py сценарий M-34; Playwright/Chromium"
+tag;success;contrast;dark;1440;Контраст ≥ 4.5 в тёмной теме;OK: 7.46:1;7.46:1;OK;"tools/matrix.py сценарий M-35; Playwright/Chromium"
+tag;warning;contrast;light;375;Контраст ≥ 4.5 в светлой теме;OK: 6.14:1;6.14:1;OK;"tools/matrix.py сценарий M-36; Playwright/Chromium"
+alert;info;contrast;light;1440;Текст info ≥ 4.5:1 и цвета роли info;OK: 16.24:1, цвет rgb(17, 24, 39);6.11:1, цвет rgb(27, 96, 148);OK;"tools/matrix.py сценарий M-37; Playwright/Chromium"
+alert;danger;no-global-danger;dark;1440;Фон --color-danger-bg тёмной темы, а не #c12236 из .is-danger;FAIL: rgb(193, 34, 54);rgb(87, 38, 53);OK;"tools/matrix.py сценарий M-38; Playwright/Chromium"
+alert;info;dismiss-keyboard;light;1440;Enter на «×» закрывает, фокус переходит на следующую кнопку закрытия;FAIL: осталось 3, фокус: BODY;осталось 3, фокус: ui-alert ui-alert--success;OK;"tools/matrix.py сценарий M-39; Playwright/Chromium"
+alert;all;dismiss-restore;dark;375;Закрыть все 4 и восстановить — снова 4;OK: после закрытия 0, после восстановления 4;после закрытия 0, после восстановления 4;OK;"tools/matrix.py сценарий M-40; Playwright/Chromium"
+alert;dismiss;accessible-name;light;1440;У кнопки закрытия есть доступное имя;OK: Закрыть уведомление ×4;Закрыть уведомление ×4;OK;"tools/matrix.py сценарий M-41; Playwright/Chromium"
+switch;enabled;focus-visible;light;375;При фокусе на checkbox у дорожки видимая обводка;FAIL: none 3px;solid 3px;OK;"tools/matrix.py сценарий M-42; Playwright/Chromium"
+switch;checked;visual;dark;1440;Включённый: дорожка цвета --color-accent тёмной темы;OK: rgb(144, 166, 255);rgb(144, 166, 255);OK;"tools/matrix.py сценарий M-43; Playwright/Chromium"
+switch;disabled;pointer;light;1440;Клик по заблокированному не меняет значение, курсор not-allowed;FAIL: checked=False, cursor pointer;checked=False, cursor not-allowed;OK;"tools/matrix.py сценарий M-44; Playwright/Chromium"
+dialog;open;accessible-name;light;1440;Доступное имя окна = заголовок «Настройка интерфейса»;OK: Настройка интерфейса;Настройка интерфейса;OK;"tools/matrix.py сценарий M-45; Playwright/Chromium"
+dialog;open;background-inert;dark;1440;Tab ×8: фокус не попадает на элементы страницы под окном (они inert);FAIL: фокус на элементах под окном: 4 раз из 8;фокус на элементах под окном: 0 раз из 8;OK;"tools/matrix.py сценарий M-46; Playwright/Chromium"
+dialog;closed;close-button-return;light;375;Кнопка «×» закрывает окно, фокус на открывающей кнопке стенда;OK: фокус вернулся на [data-open-dialog]: True;фокус вернулся на [data-open-dialog]: True;OK;"tools/matrix.py сценарий M-47; Playwright/Chromium"
+layout;page;no-overflow;light;320;Нет горизонтального скролла страницы;FAIL: scrollWidth 380 / окно 320;scrollWidth 320 / окно 320;OK;"tools/matrix.py сценарий M-48; Playwright/Chromium"
+layout;page;no-overflow;dark;375;Нет горизонтального скролла страницы;FAIL: scrollWidth 380 / окно 375;scrollWidth 375 / окно 375;OK;"tools/matrix.py сценарий M-49; Playwright/Chromium"
+layout;page;no-overflow;light;768;Нет горизонтального скролла страницы;OK: scrollWidth 768 / окно 768;scrollWidth 768 / окно 768;OK;"tools/matrix.py сценарий M-50; Playwright/Chromium"
+layout;page;no-overflow;dark;1024;Нет горизонтального скролла страницы;OK: scrollWidth 1024 / окно 1024;scrollWidth 1024 / окно 1024;OK;"tools/matrix.py сценарий M-51; Playwright/Chromium"
+layout;page;no-overflow;light;1440;Нет горизонтального скролла страницы;OK: scrollWidth 1440 / окно 1440;scrollWidth 1440 / окно 1440;OK;"tools/matrix.py сценарий M-52; Playwright/Chromium"
+layout;page;no-overflow;dark;1920;Нет горизонтального скролла страницы;OK: scrollWidth 1920 / окно 1920;scrollWidth 1920 / окно 1920;OK;"tools/matrix.py сценарий M-53; Playwright/Chromium"
+legacy;widget;isolated;light;1440;Виджет подрядчика работает в своём виде: Georgia, кнопка #243b6b с прямыми углами;OK: шрифт Georgia, кнопка rgb(36, 59, 107), радиус 0px;шрифт Georgia, кнопка rgb(36, 59, 107), радиус 0px;OK;"tools/matrix.py сценарий M-54; Playwright/Chromium"
+legacy;library;no-leak;light;1440;Стили подрядчика не меняют библиотеку: радиус кнопок Atlas = --radius-md (12 px);FAIL: 0px;12px;OK;"tools/matrix.py сценарий M-55; Playwright/Chromium"
+button;primary;reduced-motion;light;1440;prefers-reduced-motion: при hover нет сдвига (transform none);FAIL: matrix(1, 0, 0, 1, 0, -1);none;OK;"tools/matrix.py сценарий M-56; Playwright/Chromium"
+theme;toggle;persist;dark;1440;Выбранная тема сохраняется после перезагрузки, aria-pressed=true;FAIL: data-theme=light, aria-pressed=false;data-theme=dark, aria-pressed=true;OK;"tools/matrix.py сценарий M-57; Playwright/Chromium"

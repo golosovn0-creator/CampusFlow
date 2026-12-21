@@ -1,56 +1,202 @@
-/* BASE COMPONENT STYLES. Some inconsistencies are intentional. */
-.ui-button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: var(--control-height); padding: .65rem 1.1rem; border: 1px solid transparent; text-decoration: none; font-weight: 700; font-size: .86rem; border-radius: var(--radius-md); transition: background-color var(--motion-fast), transform var(--motion-fast), box-shadow var(--motion-fast); }
-.ui-button { letter-spacing: .005em; padding-inline: 1.25rem; } /* DUPLICATED RULE: audit this. */
-.ui-button--primary { background: #3659d9; color: #ffffff; }
-.ui-button--secondary { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-border); }
-.ui-button--ghost { background: transparent; color: var(--color-ink); }
-.ui-button--danger { background: #b42336; color: #fff; }
-.ui-button--sm { min-height: 2.15rem; padding: .4rem .75rem; font-size: .78rem; }
-.ui-button--lg { min-height: 3.25rem; padding: .85rem 1.4rem; font-size: 1rem; }
-.ui-field { display: flex; flex-direction: column; gap: .4rem; }
-.ui-field label { font-weight: 650; font-size: .88rem; }
-.ui-field input, .ui-field textarea { width: 100%; min-width: 20rem; padding: .7rem .8rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); }
+/* COMPONENTS — 7 семейств Atlas UI.
+ * Контракт: корневой класс .ui-<family>, модификаторы .ui-<family>--<variant>, элементы .ui-<family>__<part>.
+ * Каждое семейство оформляет только свои элементы/слоты и не зависит от ID или родителя.
+ * Модификаторы меняют приватные переменные (--_*), а не повторяют базовый блок.
+ * Цвета — только через токены из tokens.css; состояния (hover/focus/disabled/invalid) — в states.css.
+ */
+
+/* ---------- 1. Button ---------- */
+.ui-button {
+  --_bg: var(--color-surface);
+  --_bg-hover: var(--color-surface-hover);
+  --_bg-active: var(--color-surface-alt);
+  --_ink: var(--color-ink);
+  --_border: transparent;
+  --_height: var(--control-height);
+  --_pad-block: .65rem;
+  --_pad-inline: 1.25rem;
+  --_font-size: .86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  max-width: 100%;
+  min-height: var(--_height);
+  padding: var(--_pad-block) var(--_pad-inline);
+  border: 1px solid var(--_border);
+  border-radius: var(--radius-md);
+  background: var(--_bg);
+  color: var(--_ink);
+  font-size: var(--_font-size);
+  font-weight: 700;
+  letter-spacing: .005em;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--motion-fast), transform var(--motion-fast), box-shadow var(--motion-fast);
+}
+.ui-button--primary { --_bg: var(--color-accent); --_bg-hover: var(--color-accent-hover); --_bg-active: var(--color-accent-active); --_ink: var(--color-accent-ink); }
+.ui-button--secondary { --_bg: var(--color-surface); --_border: var(--color-border); }
+.ui-button--ghost { --_bg: transparent; }
+.ui-button--danger { --_bg: var(--color-danger-strong); --_bg-hover: var(--color-danger-strong-hover); --_bg-active: var(--color-danger-strong-active); --_ink: var(--color-on-danger); }
+.ui-button--sm { --_height: var(--control-height-sm); --_pad-block: .4rem; --_pad-inline: .75rem; --_font-size: .78rem; }
+.ui-button--lg { --_height: var(--control-height-lg); --_pad-block: .85rem; --_pad-inline: 1.4rem; --_font-size: 1rem; }
+
+/* ---------- 2. Field ---------- */
+.ui-field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.ui-field__label { font-weight: 650; font-size: .88rem; }
+.ui-field__control {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: .7rem .8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.ui-field__control::placeholder { color: var(--color-muted); opacity: 1; }
 .ui-field__hint { font-size: .75rem; color: var(--color-muted); }
+.ui-field__error { font-size: .78rem; font-weight: 650; color: var(--color-danger); }
 .ui-field__actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .ui-field--full, .ui-field__actions { grid-column: 1 / -1; }
-.ui-card { display: flex; flex-direction: column; min-width: 22rem; padding: 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-card); }
+
+/* ---------- 3. Card ---------- */
+.ui-card {
+  container: ui-card / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
 .ui-card--featured { border-color: var(--color-accent); }
+.ui-card--nested { margin-top: .9rem; padding: .9rem; background: var(--color-surface-alt); box-shadow: none; }
 .ui-card__meta { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: .9rem; color: var(--color-muted); font-size: .7rem; }
-.ui-card h3 { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
-.ui-card p { color: var(--color-muted); font-size: .82rem; }
-.ui-card > .ui-button { align-self: flex-start; margin-top: auto; }
+.ui-card__title { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+/* Карточка оформляет только собственный слот текста, а не все <p> внутри (вложенный alert/карточка — чужие). */
+.ui-card__text { color: var(--color-muted); font-size: .82rem; overflow-wrap: anywhere; }
+.ui-card__action { align-self: flex-start; margin-top: auto; }
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.ui-tag { display: inline-flex; align-items: center; min-height: 1.6rem; border-radius: 50px; font-size: .69rem; line-height: 1.2; font-weight: 750; padding: .25rem .65rem; white-space: nowrap; }
-.ui-tag--neutral { background: var(--color-surface-alt); border: 1px solid var(--color-border); color: var(--color-muted); }
-.ui-tag--success { background: var(--color-success-bg); color: var(--color-success); }
-.ui-tag--warning { background: var(--color-warning-bg); color: var(--color-warning); }
-.ui-tag--danger { background: var(--color-danger-bg); color: var(--color-danger); }
-.ui-alert { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; border-radius: var(--radius-md); border: 1px solid; color: #111827; }
-.ui-alert strong { font-size: .9rem; }
-.ui-alert p { margin: .25rem 0 0; font-size: .83rem; }
-.ui-alert--info { background: var(--color-info-bg); border-color: var(--color-info); }
-.ui-alert--success { background: var(--color-success-bg); border-color: var(--color-success); }
-.ui-alert--warning { background: var(--color-warning-bg); border-color: var(--color-warning); }
-.ui-alert--danger { background: var(--color-danger-bg); border-color: var(--color-danger); }
+/* Доп. задание / конверт C: в узкой карточке кнопка на всю ширину — по ширине самой карточки, а не окна.
+ * Контейнерный запрос измеряет контентную область: 360 px контента ≈ 400 px карточки с полями 1.15rem. */
+@container ui-card (width < 360px) {
+  .ui-card__action { align-self: stretch; }
+}
+
+/* ---------- 4. Tag (статус, без поведения) ---------- */
+.ui-tag {
+  --_bg: var(--color-surface-alt);
+  --_ink: var(--color-muted);
+  --_border: var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: .25rem .65rem;
+  border: 1px solid var(--_border);
+  border-radius: var(--radius-pill);
+  background: var(--_bg);
+  color: var(--_ink);
+  font-size: .69rem;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: default;
+}
+.ui-tag--neutral { --_bg: var(--color-surface-alt); --_ink: var(--color-muted); }
+.ui-tag--success { --_bg: var(--color-success-bg); --_ink: var(--color-success); --_border: transparent; }
+.ui-tag--warning { --_bg: var(--color-warning-bg); --_ink: var(--color-warning); --_border: transparent; }
+.ui-tag--danger { --_bg: var(--color-danger-bg); --_ink: var(--color-danger); --_border: transparent; }
+.ui-tag--paused { --_bg: var(--color-paused-bg); --_ink: var(--color-paused); --_border: transparent; }
+
+/* ---------- 5. Alert ---------- */
+.ui-alert {
+  --_ink: var(--color-info);
+  --_bg: var(--color-info-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--_ink);
+  background: var(--_bg);
+  color: var(--_ink);
+  overflow-wrap: anywhere;
+}
+.ui-alert__title { display: block; font-size: .9rem; }
+.ui-alert__text { margin: .25rem 0 0; font-size: .83rem; }
+.ui-alert--info { --_ink: var(--color-info); --_bg: var(--color-info-bg); }
+.ui-alert--success { --_ink: var(--color-success); --_bg: var(--color-success-bg); }
+.ui-alert--warning { --_ink: var(--color-warning); --_bg: var(--color-warning-bg); }
+.ui-alert--danger { --_ink: var(--color-danger); --_bg: var(--color-danger-bg); }
+.ui-alert--paused { --_ink: var(--color-paused); --_bg: var(--color-paused-bg); }
 .alerts-stack { display: grid; gap: .7rem; margin-bottom: 1.1rem; }
-.ui-alert__dismiss { align-self: start; border: 0; background: transparent; color: inherit; font-size: 1.4rem; line-height: 1; padding: .2rem; }
+.ui-alert__dismiss {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -.35rem -.35rem 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* ---------- 6. Switch (настоящий checkbox) ---------- */
 .settings-list { display: grid; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
-.ui-switch { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; cursor: pointer; }
+.ui-switch { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; cursor: pointer; }
 .ui-switch + .ui-switch { border-top: 1px solid var(--color-border); }
-.ui-switch__copy { display: grid; gap: .15rem; }
+.ui-switch__copy { display: grid; gap: .15rem; min-width: 0; }
 .ui-switch__copy strong { font-size: .88rem; }
 .ui-switch__copy small { color: var(--color-muted); }
-.ui-switch input { display: none; } /* BUG: invisible for keyboard and accessibility tree */
-.ui-switch__track { flex: 0 0 2.6rem; width: 2.6rem; height: 1.5rem; background: #adb7c6; border-radius: 2rem; padding: .2rem; transition: background-color var(--motion-fast); }
-.ui-switch__thumb { display: block; width: 1.1rem; height: 1.1rem; background: white; border-radius: 50%; transition: transform var(--motion-fast); }
-.ui-switch input:checked + .ui-switch__track { background: var(--color-accent); }
-.ui-switch input:checked + .ui-switch__track .ui-switch__thumb { transform: translateX(1.1rem); }
-.ui-switch input:disabled + .ui-switch__track { opacity: .4; }
-.ui-dialog { width: min(92vw, 30rem); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.6rem; background: var(--color-surface); color: var(--color-ink); box-shadow: 0 24px 90px rgba(8, 15, 45, .28); }
-.ui-dialog::backdrop { background: rgba(10, 17, 40, .65); backdrop-filter: blur(3px); }
+/* Контрол визуально скрыт, но остаётся в порядке Tab и в дереве доступности. */
+.ui-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-switch__track {
+  flex: 0 0 2.6rem;
+  width: 2.6rem;
+  height: 1.5rem;
+  padding: .2rem;
+  border-radius: 2rem;
+  background: var(--color-switch-off);
+  transition: background-color var(--motion-fast);
+}
+.ui-switch__thumb { display: block; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-switch-thumb); transition: transform var(--motion-fast); }
+
+/* ---------- 7. Dialog ---------- */
+.ui-dialog {
+  width: min(100% - 2rem, 30rem);
+  max-height: calc(100% - 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-dialog);
+}
+.ui-dialog::backdrop { background: var(--color-backdrop); backdrop-filter: blur(3px); }
 .ui-dialog__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.ui-dialog h2 { margin: .8rem 0 .5rem; }
-.ui-dialog p { color: var(--color-muted); }
-.ui-dialog__actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.6rem; }
-@media (max-width: 720px) { .card-grid, .form-grid { grid-template-columns: 1fr; } }
+.ui-dialog__title { margin: .8rem 0 .5rem; }
+.ui-dialog__text { color: var(--color-muted); }
+.ui-dialog__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
+
+@media (max-width: 720px) {
+  .card-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
